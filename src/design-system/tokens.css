@@ -1,0 +1,150 @@
+/* Design tokens — single source of colour / type / motion.
+   Imported from src/index.css (which owns the only @import "tailwindcss"). */
+
+@theme {
+  /* Typography */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand — teal (primary) */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e; /* PRIMARY */
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+
+  /* Plum (secondary) */
+  --color-plum-50: #fdf4ff;
+  --color-plum-100: #fae8ff;
+  --color-plum-200: #f5d0fe;
+  --color-plum-300: #f0abfc;
+  --color-plum-400: #e879f9;
+  --color-plum-500: #d946ef;
+  --color-plum-600: #c026d3;
+  --color-plum-700: #a21caf; /* SECONDARY */
+  --color-plum-800: #86198f;
+  --color-plum-900: #701a75;
+
+  /* Gold (accent) */
+  --color-gold-50: #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04; /* ACCENT */
+  --color-gold-700: #a16207;
+  --color-gold-800: #854d0e;
+  --color-gold-900: #713f12;
+
+  /* Neutrals — teal-tinted */
+  --color-mist-50: #f6fbfa; /* page background */
+  --color-mist-100: #e0f5f1; /* tinted surface */
+  --color-mist-200: #cde6e2; /* borders */
+  --color-mist-300: #b7d3cf; /* muted text on dark */
+  --color-ink-600: #4b5f5d; /* secondary text */
+  --color-ink-900: #0f2a28; /* primary text, dark surfaces */
+
+  /* Status */
+  --color-success-700: #15803d;
+  --color-danger-700: #b91c1c;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  /* Stitch aliases: card 20px, panel 28px */
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  /* Shadows (teal-tinted) */
+  --shadow-sm: 0 1px 2px rgb(15 42 40 / 0.08);
+  --shadow-md: 0 8px 24px rgb(15 118 110 / 0.12);
+  --shadow-lg: 0 20px 48px rgb(15 118 110 / 0.18);
+
+  /* Fluid type scale (mobile → desktop) */
+  --text-display: clamp(2.25rem, 1.5rem + 3.5vw, 3.75rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+}
+
+:root {
+  /* Decorative gradients */
+  --gradient-hero: linear-gradient(
+    160deg,
+    var(--color-brand-50) 0%,
+    #ffffff 45%,
+    var(--color-plum-50) 100%
+  );
+  --gradient-brand: linear-gradient(135deg, var(--color-brand-700), var(--color-brand-900));
+  --gradient-glow:
+    radial-gradient(60% 60% at 15% 10%, rgb(162 28 175 / 0.35), transparent),
+    radial-gradient(50% 50% at 90% 0%, rgb(202 138 4 / 0.3), transparent);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-mist-50);
+  color: var(--color-ink-900);
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Decoration switch: <section data-decor="calm"> hides every .decor inside */
+[data-decor='calm'] .decor {
+  display: none;
+}

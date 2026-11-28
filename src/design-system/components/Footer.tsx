@@ -1,0 +1,53 @@
+import { Link } from 'react-router'
+import { site } from '@/config/site'
+import { cx } from '@/design-system/cx'
+
+type Props = {
+  className?: string
+}
+
+export function Footer({ className }: Props) {
+  return (
+    <footer className={cx('bg-ink-900 text-white', className)}>
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-6 lg:px-16">
+        <div className="max-w-[60ch]">
+          <p className="text-lg font-semibold">{site.name}</p>
+          <p className="mt-2 text-mist-300">{site.tagline}</p>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold">Contact</p>
+          <ul className="mt-3 flex flex-col text-mist-300">
+            <li>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {site.contact.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`tel:${site.contact.phone}`}
+                className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {site.contact.phone}
+              </a>
+            </li>
+            <li className="py-3 text-sm">{site.contact.address}</li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold">Informations</p>
+          <Link
+            to="/politique-de-confidentialite"
+            className="mt-3 inline-flex min-h-11 items-center text-mist-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Politique de confidentialité
+          </Link>
+        </div>
+      </div>
+    </footer>
+  )
+}

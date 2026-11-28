@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande (Desktop 1280) — ggwebservice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'white': '#FFFFFF',
+          'brand-50': '#F0FDFA',
+          'brand-100': '#CCFBF1',
+          'brand-200': '#99F6E4',
+          'brand-300': '#5EEAD4',
+          'brand-700': '#0F766E',
+          'brand-800': '#115E59',
+          'brand-900': '#134E4A',
+          'plum-50': '#FDF4FF',
+          'plum-100': '#FAE8FF',
+          'plum-200': '#F5D0FE',
+          'plum-700': '#A21CAF',
+          'plum-800': '#86198F',
+          'gold-100': '#FEF9C3',
+          'gold-200': '#FEF08A',
+          'gold-500': '#EAB308',
+          'gold-600': '#CA8A04',
+          'gold-800': '#854D0E',
+          'mist-50': '#F6FBFA',
+          'mist-100': '#E0F5F1',
+          'mist-200': '#CDE6E2',
+          'ink-600': '#4B5F5D',
+          'ink-900': '#0F2A28',
+          'success': '#15803D',
+          'danger': '#B91C1C',
+        },
+        borderRadius: {
+          'sm': '8px',
+          'md': '12px',
+          'card': '20px',
+          'panel': '28px',
+          'full': '9999px',
+        },
+        spacing: {
+          'base': '4px',
+          'gutter-xs': '8px',
+          'gutter-sm': '12px',
+          'gutter-md': '16px',
+          'gutter-lg': '24px',
+          'gutter-xl': '32px',
+          'container-mobile': '16px',
+          'container-tablet': '24px',
+          'container-desktop': '64px',
+          'section-mobile': '64px',
+          'section-desktop': '96px',
+        },
+        fontFamily: {
+          'display': ['"Poppins"', 'sans-serif'],
+          'headline': ['"Poppins"', 'sans-serif'],
+          'body': ['"Poppins"', 'sans-serif'],
+          'label': ['"Poppins"', 'sans-serif'],
+          'caption': ['"Poppins"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+          'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        },
+        transitionDuration: {
+          'state-change': '150ms',
+          'surface-enter': '250ms',
+          'float-ambient': '6000ms',
+        },
+        transitionDelay: {
+          'state-change': '0ms',
+          'surface-enter': '0ms',
+          'float-ambient': '0ms',
+        },
+        transitionTimingFunction: {
+          'state-change': 'ease-out',
+          'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          'float-ambient': 'ease-in-out',
+        },
+      },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-mist-50 text-ink-900 font-body min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-mist-200">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-md">
+          <span class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </span>
+          <span class="font-headline text-headline-sm text-ink-900">ggwebservice</span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-8">
+          <a href="#" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Accueil</a>
+          <a href="#" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Services &amp; tarifs</a>
+          <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Nous contacter</a>
+        </nav>
+      </div>
+    </header>
+  
+    <main class="flex-1 py-12">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop flex flex-col gap-8">
+  
+        <!-- STEPPER -->
+        <nav id="checkout-stepper" aria-label="Étapes de commande" class="grid grid-cols-3 gap-3 p-3 rounded-card bg-white border border-mist-200 max-w-2xl">
+          <button type="button" data-step-btn="summary" class="min-h-[44px] px-4 rounded-md font-label text-label-sm text-center bg-brand-700 text-white">1. Récapitulatif</button>
+          <button type="button" data-step-btn="info" class="min-h-[44px] px-4 rounded-md font-label text-label-sm text-center bg-mist-50 text-ink-600">2. Informations</button>
+          <button type="button" data-step-btn="payment" class="min-h-[44px] px-4 rounded-md font-label text-label-sm text-center bg-mist-50 text-ink-600">3. Paiement</button>
+        </nav>
+  
+        <!-- SCREEN 1: RÉCAPITULATIF DE COMMANDE -->
+        <section data-screen="summary" class="flex flex-col gap-6 max-w-2xl">
+          <h1 class="font-headline text-headline-md text-ink-900">Récapitulatif de commande</h1>
+          <article class="flex flex-col gap-6 p-8 rounded-panel bg-white border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+            <div class="flex items-start justify-between gap-4 border-b border-mist-200 pb-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-sm text-ink-900">[NOM DU PLAN]</h2>
+                <p class="font-body text-body-sm text-ink-600">[PÉRIODE DE FACTURATION]</p>
+              </div>
+              <a href="#" class="font-label text-label-sm text-brand-700 underline min-h-[44px] inline-flex items-center">Modifier mon plan</a>
+            </div>
+            <dl class="flex flex-col gap-3 font-body text-body-md">
+              <div class="flex justify-between"><dt class="text-ink-600">Sous-total</dt><dd class="text-ink-900 tabular-nums">[PRIX PLAN] [DEVISE]</dd></div>
+              <div class="flex justify-between"><dt class="text-ink-600">Taxes</dt><dd class="text-ink-900 tabular-nums">[TAXES] [DEVISE]</dd></div>
+              <div class="flex justify-between pt-4 border-t border-mist-200 font-headline text-headline-sm"><dt class="text-ink-900">Total</dt><dd class="text-ink-900 tabular-nums">[TOTAL] [DEVISE]</dd></div>
+            </dl>
+            <button type="button" data-go="info" class="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-gold-600 text-ink-900 font-label text-label-lg hover:bg-gold-500 self-start">
+              Continuer vers le paiement
+            </button>
+          </article>
+        </section>
+  
+        <!-- SCREEN 2: VOS INFORMATIONS -->
+        <section data-screen="info" class="hidden flex flex-col gap-6 max-w-2xl">
+          <div class="flex items-center justify-between gap-4">
+            <h1 class="font-headline text-headline-md text-ink-900">Vos informations</h1>
+            <button type="button" data-go="summary" class="font-label text-label-sm text-brand-700 underline min-h-[44px] inline-flex items-center">Retour</button>
+          </div>
+  
+          <div class="p-4 rounded-card bg-white border border-mist-200 flex items-center justify-between font-body text-body-sm">
+            <span class="text-ink-600">[NOM DU PLAN] — Taxes [TAXES]</span>
+            <span class="font-headline text-headline-sm text-ink-900">[TOTAL] [DEVISE]</span>
+          </div>
+  
+          <form id="checkout-info-form" novalidate class="flex flex-col gap-5 p-8 rounded-panel bg-white border border-mist-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-ink-900">Nom complet</span>
+                <input id="field-nom" name="nom" type="text" required placeholder="Ex. Camille Martin" class="min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 placeholder:text-ink-600 focus:border-brand-700 focus:ring-2 focus:ring-brand-700">
+                <span class="font-body text-body-sm text-ink-600">Nom figurant sur la facture.</span>
+                <span id="err-nom" role="alert" class="hidden items-center gap-1.5 font-body text-body-sm text-danger">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                  <span>Veuillez saisir votre nom complet.</span>
+                </span>
+              </label>
+  
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-ink-900">Nom de l&#39;entreprise (optionnel)</span>
+                <input id="field-entreprise" name="entreprise" type="text" placeholder="Ex. Boulangerie du Marché" class="min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 placeholder:text-ink-600 focus:border-brand-700 focus:ring-2 focus:ring-brand-700">
+              </label>
+            </div>
+  
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-ink-900">Adresse e-mail</span>
+                <input id="field-email" name="email" type="email" inputmode="email" required placeholder="[VOTRE ADRESSE E-MAIL]" class="min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 placeholder:text-ink-600 focus:border-brand-700 focus:ring-2 focus:ring-brand-700">
+                <span class="font-body text-body-sm text-ink-600">Votre reçu y sera envoyé.</span>
+                <span id="err-email" role="alert" class="hidden items-center gap-1.5 font-body text-body-sm text-danger">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                  <span>Entrez une adresse e-mail valide</span>
+                </span>
+              </label>
+  
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-ink-900">Pays</span>
+                <select id="field-pays" name="pays" required class="min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700">
+                  <option value="FR">France</option>
+                  <option value="BE">Belgique</option>
+                  <option value="CH">Suisse</option>
+                  <option value="LU">Luxembourg</option>
+                  <option value="CA">Canada</option>
+                </select>
+              </label>
+            </div>
+  
+            <label class="flex flex-col gap-1.5 max-w-sm">
+              <span class="font-label text-label-sm text-ink-900">Numéro de TVA (optionnel)</span>
+              <input id="field-tva" name="tva" type="text" placeholder="Ex. FR12345678901" class="min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 placeholder:text-ink-600 focus:border-brand-700 focus:ring-2 focus:ring-brand-700">
+            </label>
+  
+            <div class="flex flex-col gap-1.5">
+              <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer">
+                <input id="field-cgv" name="cgv" type="checkbox" required class="w-5 h-5 rounded-sm border-mist-200 text-brand-700 focus:ring-brand-700">
+                <span class="font-body text-body-sm text-ink-900">J&#39;accepte les <a href="#" class="text-brand-700 underline">conditions générales de vente</a> et la <a href="#" class="text-brand-700 underline">politique de remboursement</a>.</span>
+              </label>
+              <span id="err-cgv" role="alert" class="hidden items-center gap-1.5 font-body text-body-sm text-danger">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                <span>Acceptez les conditions pour continuer</span>
+              </span>
+            </div>
+  
+            <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-brand-700 text-white font-label text-label-lg hover:bg-brand-800 self-start">
+              Continuer
+            </button>
+          </form>
+        </section>
+  
+        <!-- SCREEN 3: PAIEMENT (2 colonnes desktop) -->
+        <section data-screen="payment" class="hidden grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-7 flex flex-col gap-6 p-8 rounded-panel bg-white border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+            <div class="flex items-center justify-between gap-4">
+              <h1 class="font-headline text-headline-md text-ink-900">Payer avec PayPal</h1>
+              <button type="button" data-go="info" class="font-label text-label-sm text-brand-700 underline min-h-[44px] inline-flex items-center">Retour</button>
+            </div>
+            <button type="button" data-go="loading" class="w-full min-h-[48px] px-6 py-4 rounded-md border-2 border-dashed border-ink-600 bg-mist-50 text-ink-900 font-label text-label-sm text-center hover:bg-mist-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+              [Bouton PayPal officiel — rendu par le SDK PayPal]
+            </button>
+            <p class="font-body text-body-sm text-ink-600 text-center">Le paiement est traité par PayPal.</p>
+            <button type="button" data-go="summary" class="self-start font-label text-label-sm text-brand-700 underline min-h-[44px] inline-flex items-center">Modifier ma commande</button>
+          </div>
+  
+          <aside class="md:col-span-5 sticky top-28 p-6 rounded-card bg-white border border-mist-200 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-ink-900">Votre commande</h2>
+            <dl class="flex flex-col gap-2 font-body text-body-sm">
+              <div class="flex justify-between"><dt class="text-ink-600">[NOM DU PLAN]</dt><dd class="text-ink-900">[PRIX PLAN] [DEVISE]</dd></div>
+              <div class="flex justify-between"><dt class="text-ink-600">Période</dt><dd class="text-ink-900">[PÉRIODE DE FACTURATION]</dd></div>
+              <div class="flex justify-between"><dt class="text-ink-600">Taxes</dt><dd class="text-ink-900">[TAXES] [DEVISE]</dd></div>
+              <div class="flex justify-between pt-3 border-t border-mist-200 font-headline text-headline-sm"><dt>Total</dt><dd>[TOTAL] [DEVISE]</dd></div>
+            </dl>
+          </aside>
+        </section>
+  
+        <!-- SCREEN 4: OUVERTURE DE PAYPAL -->
+        <section data-screen="loading" class="hidden max-w-xl mx-auto w-full flex flex-col items-center text-center gap-6 p-10 rounded-panel bg-white border border-mist-200">
+          <span class="material-symbols-outlined text-[44px] text-brand-700 animate-spin" aria-hidden="true">progress_activity</span>
+          <div class="flex flex-col gap-2">
+            <h1 class="font-headline text-headline-md text-ink-900">Ouverture de PayPal…</h1>
+            <p class="font-body text-body-md text-ink-600">Terminez votre paiement dans la fenêtre PayPal. Ne fermez pas cette page.</p>
+            <p class="font-body text-body-sm text-ink-600">Total : [TOTAL] [DEVISE] (taxes [TAXES])</p>
+          </div>
+          <button type="button" data-go="payment" class="inline-flex items-center justify-center min-h-[44px] px-7 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-sm hover:bg-brand-50">
+            Annuler
+          </button>
+        </section>
+  
+        <!-- SCREEN 5: SUCCÈS -->
+        <section data-screen="success" class="hidden max-w-2xl mx-auto w-full flex flex-col gap-6">
+          <div class="p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-4">
+            <div class="flex items-center gap-3 text-success">
+              <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+              <h1 tabindex="-1" data-result-title class="font-headline text-headline-md text-ink-900 focus:outline-none">Commande confirmée</h1>
+            </div>
+            <p class="font-label text-label-sm text-ink-900">Numéro de commande : [N° DE COMMANDE]</p>
+            <p class="font-body text-body-md text-ink-600">Un reçu a été envoyé à [VOTRE ADRESSE E-MAIL CLIENT].</p>
+            <dl class="flex flex-col gap-2 p-5 rounded-card bg-mist-50 border border-mist-200 font-body text-body-sm">
+              <div class="flex justify-between"><dt class="text-ink-600">[NOM DU PLAN]</dt><dd class="text-ink-900">[PRIX PLAN] [DEVISE]</dd></div>
+              <div class="flex justify-between"><dt class="text-ink-600">Taxes</dt><dd class="text-ink-900">[TAXES] [DEVISE]</dd></div>
+              <div class="flex justify-between font-headline text-headline-sm pt-2 border-t border-mist-200"><dt>Total</dt><dd>[TOTAL] [DEVISE]</dd></div>
+            </dl>
+          </div>
+  
+          <div aria-hidden="true" class="w-full overflow-hidden leading-none">
+            <svg class="w-full h-8 text-brand-100" viewBox="0 0 800 32" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0,16 C200,32 600,0 800,16 L800,32 L0,32 Z"></path>
+            </svg>
+          </div>
+  
+          <div class="p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+            <h2 class="font-headline text-headline-sm text-ink-900">Et maintenant ?</h2>
+            <ol class="flex flex-col gap-2 font-body text-body-md text-ink-600 list-decimal pl-5">
+              <li>Réception de votre e-mail de bienvenue sous [DÉLAI].</li>
+              <li>Prise de contact pour accéder à votre fiche sous [DÉLAI].</li>
+              <li>Mise en place des optimisations sous [DÉLAI].</li>
+            </ol>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg">Retour à l&#39;accueil</a>
+              <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-7 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-sm">Nous contacter</a>
+            </div>
+            <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+          </div>
+        </section>
+  
+        <!-- SCREEN 6: EN ATTENTE -->
+        <section data-screen="pending" class="hidden max-w-xl mx-auto w-full p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+          <div class="flex items-center gap-3 text-brand-700">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">schedule</span>
+            <h1 tabindex="-1" data-result-title class="font-headline text-headline-md text-ink-900 focus:outline-none">Paiement en cours de vérification</h1>
+          </div>
+          <p class="font-body text-body-md text-ink-600">Votre paiement est en attente de validation par PayPal ; votre commande ([TOTAL] [DEVISE], taxes [TAXES]) sera confirmée par e-mail dès réception.</p>
+          <a href="#" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg self-start">Retour à l&#39;accueil</a>
+          <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+        </section>
+  
+        <!-- SCREEN 7: ANNULÉ -->
+        <section data-screen="cancelled" class="hidden max-w-xl mx-auto w-full p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+          <div class="flex items-center gap-3 text-ink-900">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">info</span>
+            <h1 tabindex="-1" data-result-title class="font-headline text-headline-md text-ink-900 focus:outline-none">Commande non finalisée</h1>
+          </div>
+          <p class="font-body text-body-md text-ink-600">Votre commande n&#39;a pas été finalisée. Montant : [TOTAL] [DEVISE] (taxes [TAXES]).</p>
+          <div class="flex flex-wrap gap-4">
+            <button type="button" data-go="payment" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg">Reprendre le paiement</button>
+            <button type="button" data-go="summary" class="inline-flex items-center justify-center min-h-[44px] px-7 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-sm">Modifier ma commande</button>
+          </div>
+          <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+        </section>
+  
+        <!-- SCREEN 8: ÉCHEC -->
+        <section data-screen="failed" class="hidden max-w-xl mx-auto w-full p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+          <div class="flex items-center gap-3 text-danger">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">warning</span>
+            <h1 tabindex="-1" data-result-title class="font-headline text-headline-md text-ink-900 focus:outline-none">Le paiement n&#39;a pas abouti</h1>
+          </div>
+          <p class="font-body text-body-md text-ink-600">Vous pouvez réessayer, utiliser un autre moyen de paiement dans PayPal ou nous contacter. Montant : [TOTAL] [DEVISE] (taxes [TAXES]).</p>
+          <div class="flex flex-wrap gap-4">
+            <button type="button" data-go="payment" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg">Réessayer</button>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-7 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-sm">Nous contacter</a>
+          </div>
+          <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+        </section>
+  
+        <!-- SCREEN 9: ERREUR TECHNIQUE -->
+        <section data-screen="error" class="hidden max-w-xl mx-auto w-full p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+          <div class="flex items-center gap-3 text-danger">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">error</span>
+            <h1 tabindex="-1" data-result-title class="font-headline text-headline-md text-ink-900 focus:outline-none">Un problème est survenu</h1>
+          </div>
+          <p class="font-body text-body-md text-ink-600">Une erreur technique ou une session expirée empêche la suite de la commande ([TOTAL] [DEVISE], taxes [TAXES]).</p>
+          <button type="button" data-go="summary" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg self-start">Recharger la page</button>
+          <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+        </section>
+  
+        <div id="sr-live-region" aria-live="polite" class="sr-only"></div>
+      </div>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer class="bg-ink-900 text-white py-16">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-white">ggwebservice</span>
+          <p class="font-body text-body-sm text-brand-100 max-w-sm">Un service taillé à la mesure de votre business</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Contact</h3>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE E-MAIL]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE TÉLÉPHONE]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE]</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Légal</h3>
+          <a href="#" class="font-body text-body-sm text-brand-200 underline">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  
+    <!-- PROTOTYPE-ONLY: à supprimer avant mise en production -->
+    <aside aria-label="Simulateur de prototype" class="fixed bottom-0 inset-x-0 z-50 bg-ink-900 text-white border-t border-brand-700 px-6 py-3">
+      <div class="max-w-[1280px] mx-auto flex flex-wrap items-center gap-3">
+        <span class="font-label text-label-sm text-brand-200 mr-2">Prototype: simuler le résultat</span>
+        <button type="button" data-go="success" class="min-h-[44px] px-4 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Succès</button>
+        <button type="button" data-go="pending" class="min-h-[44px] px-4 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">En attente</button>
+        <button type="button" data-go="cancelled" class="min-h-[44px] px-4 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Annulé</button>
+        <button type="button" data-go="failed" class="min-h-[44px] px-4 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Échec</button>
+        <button type="button" data-go="error" class="min-h-[44px] px-4 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Erreur</button>
+      </div>
+    </aside>
+  
+    <script>
+      (function () {
+        var screens = document.querySelectorAll('[data-screen]');
+        var stepBtns = document.querySelectorAll('[data-step-btn]');
+        var stepper = document.getElementById('checkout-stepper');
+        var liveRegion = document.getElementById('sr-live-region');
+        var resultScreens = ['success', 'pending', 'cancelled', 'failed', 'error'];
+  
+        function showScreen(name) {
+          screens.forEach(function (el) {
+            el.classList.toggle('hidden', el.getAttribute('data-screen') !== name);
+          });
+          var isStep = ['summary', 'info', 'payment'].indexOf(name) !== -1;
+          stepper.classList.toggle('hidden', !isStep);
+          if (isStep) {
+            stepBtns.forEach(function (btn) {
+              var active = btn.getAttribute('data-step-btn') === name;
+              btn.className = 'min-h-[44px] px-4 rounded-md font-label text-label-sm text-center ' + (active ? 'bg-brand-700 text-white' : 'bg-mist-50 text-ink-600');
+            });
+          }
+          if (resultScreens.indexOf(name) !== -1) {
+            var activeEl = document.querySelector('[data-screen="' + name + '"]');
+            var titleEl = activeEl ? activeEl.querySelector('[data-result-title]') : null;
+            if (titleEl) {
+              liveRegion.textContent = titleEl.textContent;
+              titleEl.focus();
+            }
+          }
+        }
+  
+        document.querySelectorAll('[data-go]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            showScreen(btn.getAttribute('data-go'));
+          });
+        });
+  
+        stepBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            showScreen(btn.getAttribute('data-step-btn'));
+          });
+        });
+  
+        var form = document.getElementById('checkout-info-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nom = document.getElementById('field-nom');
+            var email = document.getElementById('field-email');
+            var cgv = document.getElementById('field-cgv');
+            var errNom = document.getElementById('err-nom');
+            var errEmail = document.getElementById('err-email');
+            var errCgv = document.getElementById('err-cgv');
+  
+            var firstInvalid = null;
+            var nomOk = nom.value.trim().length > 0;
+            errNom.classList.toggle('hidden', nomOk);
+            errNom.classList.toggle('inline-flex', !nomOk);
+            nom.setAttribute('aria-invalid', String(!nomOk));
+            if (!nomOk && !firstInvalid) firstInvalid = nom;
+  
+            var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+            errEmail.classList.toggle('hidden', emailOk);
+            errEmail.classList.toggle('inline-flex', !emailOk);
+            email.setAttribute('aria-invalid', String(!emailOk));
+            if (!emailOk && !firstInvalid) firstInvalid = email;
+  
+            var cgvOk = cgv.checked;
+            errCgv.classList.toggle('hidden', cgvOk);
+            errCgv.classList.toggle('inline-flex', !cgvOk);
+            cgv.setAttribute('aria-invalid', String(!cgvOk));
+            if (!cgvOk && !firstInvalid) firstInvalid = cgv;
+  
+            if (firstInvalid) {
+              firstInvalid.focus();
+              return;
+            }
+            showScreen('payment');
+          });
+        }
+      })();
+    </script>
+  
+  
+  </body></html>

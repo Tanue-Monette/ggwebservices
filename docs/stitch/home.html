@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil (Desktop 1280) — ggwebservice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'white': '#FFFFFF',
+          'brand-50': '#F0FDFA',
+          'brand-100': '#CCFBF1',
+          'brand-200': '#99F6E4',
+          'brand-300': '#5EEAD4',
+          'brand-700': '#0F766E',
+          'brand-800': '#115E59',
+          'brand-900': '#134E4A',
+          'plum-50': '#FDF4FF',
+          'plum-100': '#FAE8FF',
+          'plum-200': '#F5D0FE',
+          'plum-700': '#A21CAF',
+          'plum-800': '#86198F',
+          'gold-100': '#FEF9C3',
+          'gold-200': '#FEF08A',
+          'gold-500': '#EAB308',
+          'gold-600': '#CA8A04',
+          'gold-800': '#854D0E',
+          'mist-50': '#F6FBFA',
+          'mist-100': '#E0F5F1',
+          'mist-200': '#CDE6E2',
+          'ink-600': '#4B5F5D',
+          'ink-900': '#0F2A28',
+          'success': '#15803D',
+          'danger': '#B91C1C',
+        },
+        borderRadius: {
+          'sm': '8px',
+          'md': '12px',
+          'card': '20px',
+          'panel': '28px',
+          'full': '9999px',
+        },
+        spacing: {
+          'base': '4px',
+          'gutter-xs': '8px',
+          'gutter-sm': '12px',
+          'gutter-md': '16px',
+          'gutter-lg': '24px',
+          'gutter-xl': '32px',
+          'container-mobile': '16px',
+          'container-tablet': '24px',
+          'container-desktop': '64px',
+          'section-mobile': '64px',
+          'section-desktop': '96px',
+        },
+        fontFamily: {
+          'display': ['"Poppins"', 'sans-serif'],
+          'headline': ['"Poppins"', 'sans-serif'],
+          'body': ['"Poppins"', 'sans-serif'],
+          'label': ['"Poppins"', 'sans-serif'],
+          'caption': ['"Poppins"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+          'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        },
+        transitionDuration: {
+          'state-change': '150ms',
+          'surface-enter': '250ms',
+          'float-ambient': '6000ms',
+        },
+        transitionDelay: {
+          'state-change': '0ms',
+          'surface-enter': '0ms',
+          'float-ambient': '0ms',
+        },
+        transitionTimingFunction: {
+          'state-change': 'ease-out',
+          'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          'float-ambient': 'ease-in-out',
+        },
+      },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-mist-50 text-ink-900 font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-mist-200">
+      <div class="max-w-[1280px] mx-auto px-container-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 rounded-md">
+          <span class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </span>
+          <span class="font-headline text-headline-sm text-ink-900">ggwebservice</span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-8">
+          <a href="#" aria-current="page" class="font-label text-label-sm text-brand-700 min-h-[44px] inline-flex items-center">Accueil</a>
+          <a href="#services" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Services &amp; tarifs</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 transition-colors duration-state-change">Nous contacter</a>
+        </nav>
+      </div>
+    </header>
+  
+    <main class="flex-1">
+      <!-- HERO (50% décoratif / 50% fonctionnel) -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-mist-50 to-plum-50 py-section-desktop">
+        <!-- Décoration 1 : blob organique -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-brand-100 opacity-70"></div>
+        <!-- Décoration 2 : grille de points -->
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-12 right-24 w-48 h-48 opacity-40" style="background-image: radial-gradient(#0F766E 1.5px, transparent 1.5px); background-size: 16px 16px;"></div>
+  
+        <div class="relative max-w-[1280px] mx-auto px-container-desktop grid grid-cols-12 gap-12 items-center">
+          <div class="col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full bg-white border border-mist-200">
+              <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-300 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-700"></span>
+              </span>
+              <span class="font-label text-label-sm text-ink-900">Découvrez ce que nous proposons</span>
+            </div>
+  
+            <h1 class="font-display text-display-lg text-ink-900 text-balance">
+              Un service taillé à la mesure de votre business
+            </h1>
+  
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch] text-pretty">
+              Vous vous dédiez à votre business et nous nous chargeons de vous positionner parmi les meilleurs résultats de recherche Google liés à votre secteur d&#39;activité.
+            </p>
+  
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#services" class="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-gold-600 text-ink-900 font-label text-label-lg hover:bg-gold-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 transition-colors duration-state-change">
+                Découvrez nos services
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-lg hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 transition-colors duration-state-change">
+                Nous contacter
+              </a>
+            </div>
+          </div>
+  
+          <!-- Décoration 3 : carte topographique vectorielle avec repère pulsant -->
+          <div class="col-span-5 relative flex items-center justify-center">
+            <div aria-hidden="true" class="relative w-full max-w-md aspect-square rounded-panel bg-white border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)] p-8 flex items-center justify-center overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full opacity-45" viewBox="0 0 400 400" fill="none">
+                <path d="M-20 90 C 90 30, 180 140, 300 70 C 360 40, 400 90, 420 75" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6 6"></path>
+                <path d="M-20 200 C 100 250, 210 150, 310 210 C 370 240, 400 180, 420 200" stroke="#0F766E" stroke-width="1.5"></path>
+                <path d="M-20 310 C 110 270, 200 350, 320 290 C 370 265, 400 310, 420 295" stroke="#A21CAF" stroke-width="1.5" stroke-dasharray="4 4"></path>
+              </svg>
+              <div class="relative flex flex-col items-center gap-4">
+                <div class="relative flex items-center justify-center w-20 h-20">
+                  <span class="absolute w-20 h-20 rounded-full bg-brand-200 opacity-60 animate-ping"></span>
+                  <span class="relative w-14 h-14 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+                    <span class="material-symbols-outlined text-[28px]">location_on</span>
+                  </span>
+                </div>
+                <div class="px-5 py-2.5 rounded-full bg-mist-50 border border-mist-200 font-label text-label-sm text-ink-900">
+                  Visibilité locale Google Maps
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- WAVE DIVIDER -->
+      <div aria-hidden="true" class="w-full overflow-hidden leading-none bg-mist-50">
+        <svg class="w-full h-12 text-white" viewBox="0 0 1280 48" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,24 C320,48 960,0 1280,24 L1280,48 L0,48 Z"></path>
+        </svg>
+      </div>
+  
+      <!-- POURQUOI NOUS ? (3 colonnes desktop) -->
+      <section id="services" class="bg-white py-section-desktop">
+        <div class="max-w-[1280px] mx-auto px-container-desktop flex flex-col gap-12">
+          <div class="flex flex-col gap-4 max-w-2xl">
+            <h2 class="font-headline text-headline-md text-ink-900">Pourquoi nous ?</h2>
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch] text-pretty">
+              Nous vous accompagnons dans votre transformation digitale avec des solutions sur mesure pour booster votre présence en ligne et développer votre activité.
+            </p>
+          </div>
+  
+          <div class="grid grid-cols-3 gap-8 items-stretch">
+            <article class="flex flex-col gap-4 p-8 rounded-card bg-mist-50 border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+              <div class="w-12 h-12 rounded-md bg-brand-100 text-brand-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-900">Google Business Profile</h3>
+              <p class="font-body text-body-md text-ink-600">Création, vérification et optimisation complète de votre fiche pour attirer les clients près de chez vous.</p>
+            </article>
+  
+            <article class="flex flex-col gap-4 p-8 rounded-card bg-mist-50 border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+              <div class="w-12 h-12 rounded-md bg-plum-100 text-plum-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">map</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-900">Visibilité Google Maps</h3>
+              <p class="font-body text-body-md text-ink-600">Positionnement ciblé sur Google Maps et les recherches locales liées à votre secteur d&#39;activité.</p>
+            </article>
+  
+            <article class="flex flex-col gap-4 p-8 rounded-card bg-mist-50 border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+              <div class="w-12 h-12 rounded-md bg-gold-100 text-gold-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">reviews</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-900">Gestion des avis Google</h3>
+              <p class="font-body text-body-md text-ink-600">Suivi régulier, réponses soignées et conseils pratiques pour rassurer vos futurs clients.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+  
+      <!-- KPIs & CERTIFICATIONS -->
+      <section class="bg-mist-100 py-14 border-y border-mist-200">
+        <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop flex flex-col gap-10">
+          <!-- Chiffres clés -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex items-center justify-between gap-4">
+              <span class="font-body text-body-md text-ink-600">Entreprises accompagnées</span>
+              <span class="font-headline text-headline-md-mobile text-brand-700 tabular-nums">150+</span>
+            </div>
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex items-center justify-between gap-4">
+              <span class="font-body text-body-md text-ink-600">Fiches optimisées</span>
+              <span class="font-headline text-headline-md-mobile text-brand-700 tabular-nums">320+</span>
+            </div>
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex items-center justify-between gap-4">
+              <span class="font-body text-body-md text-ink-600">Clients satisfaits</span>
+              <span class="font-headline text-headline-md-mobile text-brand-700 tabular-nums">98 %</span>
+            </div>
+          </div>
+  
+          <!-- Compétences et certifications avec logos -->
+          <div class="flex flex-col gap-4">
+            <p class="font-label text-label-sm text-ink-600">Compétences et certifications</p>
+            <div class="flex flex-wrap gap-3">
+              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-card bg-white border border-mist-200">
+                <svg aria-hidden="true" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F0FDFA"></rect><circle cx="14" cy="14" r="6" stroke="#0F766E" stroke-width="2.2"></circle><path d="M18.5 18.5L23 23" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"></path></svg>
+                <div class="flex flex-col"><span class="font-label text-label-sm text-ink-900">SEO</span><span class="font-caption text-caption text-ink-600">Référencement local</span></div>
+              </div>
+              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-card bg-white border border-mist-200">
+                <svg aria-hidden="true" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#FDF4FF"></rect><path d="M8.5 16C8.5 13 10.8 11 13 11C15.5 11 16.5 14 16 16C15.5 18 17 21 19.5 21C21.7 21 23.5 19 23.5 16C23.5 13 21.7 11 19.5 11C17 11 16 14 16 16C15.5 18 14.5 21 12 21C10 21 8.5 19 8.5 16Z" stroke="#A21CAF" stroke-width="2"></path></svg>
+                <div class="flex flex-col"><span class="font-label text-label-sm text-ink-900">Meta Pro</span><span class="font-caption text-caption text-ink-600">Marketing certifié</span></div>
+              </div>
+              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-card bg-white border border-mist-200">
+                <svg aria-hidden="true" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F0FDFA"></rect><path d="M9 8H23L21.5 22L16 24L10.5 22L9 8Z" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"></path><path d="M12.5 13H19.5L18.5 19L16 20L13.5 19" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <div class="flex flex-col"><span class="font-label text-label-sm text-ink-900">CSS3</span><span class="font-caption text-caption text-ink-600">Interface responsive</span></div>
+              </div>
+              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-card bg-white border border-mist-200">
+                <svg aria-hidden="true" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#FEF9C3"></rect><path d="M9 8H23L21.5 22L16 24L10.5 22L9 8Z" stroke="#854D0E" stroke-width="2" stroke-linejoin="round"></path><path d="M19.5 12H13L13.3 15.5H19L18.5 19L16 20L13.5 19" stroke="#854D0E" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <div class="flex flex-col"><span class="font-label text-label-sm text-ink-900">HTML5</span><span class="font-caption text-caption text-ink-600">Structure sémantique</span></div>
+              </div>
+              <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-card bg-white border border-mist-200">
+                <svg aria-hidden="true" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F0FDFA"></rect><circle cx="16" cy="13" r="5" stroke="#0F766E" stroke-width="2"></circle><path d="M13 17.5L12 24L16 22L20 24L19 17.5" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"></path></svg>
+                <div class="flex flex-col"><span class="font-label text-label-sm text-ink-900">Licensed Digital Marketing Master</span><span class="font-caption text-caption text-ink-600">Certification officielle</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- NEWSLETTER BAND -->
+      <section class="relative overflow-hidden bg-brand-900 text-white py-section-mobile md:py-section-desktop">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-800 opacity-50"></div>
+        <div class="relative max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-12">
+          <div class="flex flex-col gap-3 max-w-xl">
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-white">Recevez une notification lors du lancement</h2>
+            <p class="font-body text-body-md text-brand-100">Restez informé de nos forfaits et services grâce à notre newsletter.</p>
+          </div>
+          <form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-md">
+            <input type="email" aria-label="Votre adresse e-mail" placeholder="[VOTRE ADRESSE E-MAIL]" class="flex-1 min-h-[48px] px-5 rounded-full border border-mist-200 bg-white text-body-md text-ink-900 placeholder:text-ink-600 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white">
+            <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-plum-700 text-white font-label text-label-lg hover:bg-plum-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-state-change whitespace-nowrap">
+              Me notifier
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer class="bg-ink-900 text-white py-16">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-white">ggwebservice</span>
+          <p class="font-body text-body-sm text-brand-100 max-w-sm">Un service taillé à la mesure de votre business</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Contact</h3>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE E-MAIL]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE TÉLÉPHONE]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE]</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Légal</h3>
+          <a href="#" class="font-body text-body-sm text-brand-200 underline hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+  
+  </body></html>

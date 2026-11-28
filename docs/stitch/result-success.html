@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande confirmée — ggwebservice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'white': '#FFFFFF',
+          'brand-50': '#F0FDFA',
+          'brand-100': '#CCFBF1',
+          'brand-200': '#99F6E4',
+          'brand-300': '#5EEAD4',
+          'brand-700': '#0F766E',
+          'brand-800': '#115E59',
+          'brand-900': '#134E4A',
+          'plum-50': '#FDF4FF',
+          'plum-100': '#FAE8FF',
+          'plum-200': '#F5D0FE',
+          'plum-700': '#A21CAF',
+          'plum-800': '#86198F',
+          'gold-100': '#FEF9C3',
+          'gold-200': '#FEF08A',
+          'gold-500': '#EAB308',
+          'gold-600': '#CA8A04',
+          'gold-800': '#854D0E',
+          'mist-50': '#F6FBFA',
+          'mist-100': '#E0F5F1',
+          'mist-200': '#CDE6E2',
+          'ink-600': '#4B5F5D',
+          'ink-900': '#0F2A28',
+          'success': '#15803D',
+          'danger': '#B91C1C',
+        },
+        borderRadius: {
+          'sm': '8px',
+          'md': '12px',
+          'card': '20px',
+          'panel': '28px',
+          'full': '9999px',
+        },
+        spacing: {
+          'base': '4px',
+          'gutter-xs': '8px',
+          'gutter-sm': '12px',
+          'gutter-md': '16px',
+          'gutter-lg': '24px',
+          'gutter-xl': '32px',
+          'container-mobile': '16px',
+          'container-tablet': '24px',
+          'container-desktop': '64px',
+          'section-mobile': '64px',
+          'section-desktop': '96px',
+        },
+        fontFamily: {
+          'display': ['"Poppins"', 'sans-serif'],
+          'headline': ['"Poppins"', 'sans-serif'],
+          'body': ['"Poppins"', 'sans-serif'],
+          'label': ['"Poppins"', 'sans-serif'],
+          'caption': ['"Poppins"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+          'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        },
+        transitionDuration: {
+          'state-change': '150ms',
+          'surface-enter': '250ms',
+          'float-ambient': '6000ms',
+        },
+        transitionDelay: {
+          'state-change': '0ms',
+          'surface-enter': '0ms',
+          'float-ambient': '0ms',
+        },
+        transitionTimingFunction: {
+          'state-change': 'ease-out',
+          'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          'float-ambient': 'ease-in-out',
+        },
+      },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    </style>
+  </head>
+  <body class="bg-mist-50 text-ink-900 font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-mist-200">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-md">
+          <span class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </span>
+          <span class="font-headline text-headline-sm text-ink-900">ggwebservice</span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-8">
+          <a href="#" class="font-label text-label-sm text-ink-900 min-h-[44px] inline-flex items-center">Accueil</a>
+          <a href="#" class="font-label text-label-sm text-ink-900 min-h-[44px] inline-flex items-center">Services &amp; tarifs</a>
+          <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand-700 text-white font-label text-label-sm">Nous contacter</a>
+        </nav>
+      </div>
+    </header>
+  
+    <main class="flex-1 py-12">
+      <div class="max-w-2xl mx-auto px-container-mobile md:px-0 flex flex-col gap-6">
+        <section aria-live="polite" class="p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-4">
+          <div class="flex items-center gap-3 text-success">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+            <h1 tabindex="-1" class="font-headline text-headline-md text-ink-900">Commande confirmée</h1>
+          </div>
+          <p class="font-label text-label-sm text-ink-900">Numéro de commande : [N° DE COMMANDE]</p>
+          <p class="font-body text-body-md text-ink-600">Un reçu a été envoyé à [VOTRE ADRESSE E-MAIL CLIENT].</p>
+          <dl class="flex flex-col gap-2 p-5 rounded-card bg-mist-50 border border-mist-200 font-body text-body-sm">
+            <div class="flex justify-between"><dt class="text-ink-600">[NOM DU PLAN]</dt><dd class="text-ink-900">[PRIX PLAN] [DEVISE]</dd></div>
+            <div class="flex justify-between"><dt class="text-ink-600">Taxes</dt><dd class="text-ink-900">[TAXES] [DEVISE]</dd></div>
+            <div class="flex justify-between font-headline text-headline-sm pt-2 border-t border-mist-200"><dt>Total</dt><dd>[TOTAL] [DEVISE]</dd></div>
+          </dl>
+        </section>
+  
+        <!-- Wave divider uniquement sur l'écran de succès -->
+        <div aria-hidden="true" class="w-full overflow-hidden leading-none">
+          <svg class="w-full h-8 text-brand-100" viewBox="0 0 800 32" preserveAspectRatio="none" fill="currentColor">
+            <path d="M0,16 C200,32 600,0 800,16 L800,32 L0,32 Z"></path>
+          </svg>
+        </div>
+  
+        <section class="p-8 rounded-panel bg-white border border-mist-200 flex flex-col gap-5">
+          <h2 class="font-headline text-headline-sm text-ink-900">Et maintenant ?</h2>
+          <ol class="flex flex-col gap-2 font-body text-body-md text-ink-600 list-decimal pl-5">
+            <li>Réception de votre e-mail de bienvenue sous [DÉLAI].</li>
+            <li>Prise de contact pour accéder à votre fiche sous [DÉLAI].</li>
+            <li>Mise en place des optimisations sous [DÉLAI].</li>
+          </ol>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand-700 text-white font-label text-label-lg">Retour à l&#39;accueil</a>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-7 rounded-full border border-brand-700 bg-white text-brand-700 font-label text-label-sm">Nous contacter</a>
+          </div>
+          <p class="font-body text-body-sm text-ink-600">Support : [VOTRE ADRESSE E-MAIL]</p>
+        </section>
+      </div>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer class="bg-ink-900 text-white py-16">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-white">ggwebservice</span>
+          <p class="font-body text-body-sm text-brand-100 max-w-sm">Un service taillé à la mesure de votre business</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Contact</h3>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE E-MAIL]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE TÉLÉPHONE]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE]</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Légal</h3>
+          <a href="#" class="font-body text-body-sm text-brand-200 underline">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+  
+  </body></html>

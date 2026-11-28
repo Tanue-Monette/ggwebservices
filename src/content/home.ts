@@ -1,0 +1,58 @@
+import type { ServiceCardTone } from '@/design-system/components/ServiceCard'
+
+export type HomeWhyCard = {
+  id: string
+  tone: ServiceCardTone
+  icon: 'storefront' | 'map' | 'star'
+  title: string
+  text: string
+}
+
+// TODO(owner): confirm Home « Pourquoi nous ? » copy.
+export const homeWhyCards: HomeWhyCard[] = [
+  {
+    id: 'gbp',
+    tone: 'brand',
+    icon: 'storefront',
+    title: 'Google Business Profile',
+    // TODO(owner): confirm
+    text: 'Création, vérification et optimisation complète de votre fiche pour attirer les clients près de chez vous.',
+  },
+  {
+    id: 'maps',
+    tone: 'plum',
+    icon: 'map',
+    title: 'Visibilité Google Maps',
+    // TODO(owner): confirm
+    text: "Positionnement ciblé sur Google Maps et les recherches locales liées à votre secteur d'activité.",
+  },
+  {
+    id: 'reviews',
+    tone: 'gold',
+    icon: 'star',
+    title: 'Gestion des avis Google',
+    // TODO(owner): confirm
+    text: 'Suivi régulier, réponses soignées et conseils pratiques pour rassurer vos futurs clients.',
+  },
+]
+
+export const homeCopy = {
+  eyebrow: 'Découvrez ce que nous proposons',
+  title: 'Un service taillé à la mesure de votre business',
+  // TODO(owner): confirm
+  lead: "Vous vous dédiez à votre business et nous nous chargeons de vous positionner parmi les meilleurs résultats de recherche Google liés à votre secteur d'activité.",
+  primaryCta: 'Découvrez nos services',
+  secondaryCta: 'Nous contacter',
+  illustrationCaption: 'Visibilité locale Google Maps',
+  whyTitle: 'Pourquoi nous ?',
+  // TODO(owner): confirm
+  whyLead:
+    'Nous vous accompagnons dans votre transformation digitale avec des solutions sur mesure pour booster votre présence en ligne et développer votre activité.',
+  skillsTitle: 'Compétences',
+  newsletterTitle: 'Recevez une notification lors du lancement',
+  newsletterDescription:
+    'Restez informé de nos forfaits et services grâce à notre newsletter.',
+  newsletterSubmit: 'Me notifier',
+  metaDescription:
+    'Visibilité locale Google : Google Business Profile, Google Maps et gestion des avis pour votre entreprise.',
+} as const

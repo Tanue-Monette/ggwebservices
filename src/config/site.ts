@@ -1,0 +1,47 @@
+export type SiteStat = {
+  label: string
+  value: string
+}
+
+export type SiteSkill = {
+  label: string
+  note: string
+  /** Only `true` entries may be presented as certifications. */
+  verified: boolean
+}
+
+export const site = {
+  name: 'ggwebservice',
+  tagline: 'Un service taillé à la mesure de votre business',
+  contact: {
+    email: '[VOTRE ADRESSE E-MAIL]',
+    phone: '[VOTRE TÉLÉPHONE]',
+    address: '[VOTRE ADRESSE]',
+    // TODO(owner): confirm opening hours
+    hours: '[VOS HORAIRES]',
+  },
+  /** Google Maps embed URL. Empty → placeholder panel via MapEmbed. */
+  mapEmbedSrc: '',
+  mapFallbackHref: 'https://maps.google.com',
+  /**
+   * Owner-confirmed figures only. Leave empty to hide the Home stats section.
+   * TODO(owner): confirm before publishing any number.
+   */
+  stats: [] as SiteStat[],
+  /**
+   * Skills strip on Home. CSS3 / HTML5 are skills, not certifications.
+   * Do not use the words « certifié » / « Certification officielle » here.
+   * TODO(owner): confirm labels, notes, and which entries are `verified: true`.
+   */
+  skills: [
+    { label: 'SEO', note: 'Référencement local', verified: false },
+    { label: 'Meta Pro', note: 'Marketing', verified: false },
+    { label: 'CSS3', note: 'Interface responsive', verified: false },
+    { label: 'HTML5', note: 'Structure sémantique', verified: false },
+  ] as SiteSkill[],
+  /**
+   * Country options for checkout. Empty until the owner provides the list.
+   * TODO(owner): provide the country list.
+   */
+  countries: [] as { value: string; label: string }[],
+} as const

@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité — ggwebservice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'white': '#FFFFFF',
+          'brand-50': '#F0FDFA',
+          'brand-100': '#CCFBF1',
+          'brand-200': '#99F6E4',
+          'brand-300': '#5EEAD4',
+          'brand-700': '#0F766E',
+          'brand-800': '#115E59',
+          'brand-900': '#134E4A',
+          'plum-50': '#FDF4FF',
+          'plum-100': '#FAE8FF',
+          'plum-200': '#F5D0FE',
+          'plum-700': '#A21CAF',
+          'plum-800': '#86198F',
+          'gold-100': '#FEF9C3',
+          'gold-200': '#FEF08A',
+          'gold-500': '#EAB308',
+          'gold-600': '#CA8A04',
+          'gold-800': '#854D0E',
+          'mist-50': '#F6FBFA',
+          'mist-100': '#E0F5F1',
+          'mist-200': '#CDE6E2',
+          'ink-600': '#4B5F5D',
+          'ink-900': '#0F2A28',
+          'success': '#15803D',
+          'danger': '#B91C1C',
+        },
+        borderRadius: {
+          'sm': '8px',
+          'md': '12px',
+          'card': '20px',
+          'panel': '28px',
+          'full': '9999px',
+        },
+        spacing: {
+          'base': '4px',
+          'gutter-xs': '8px',
+          'gutter-sm': '12px',
+          'gutter-md': '16px',
+          'gutter-lg': '24px',
+          'gutter-xl': '32px',
+          'container-mobile': '16px',
+          'container-tablet': '24px',
+          'container-desktop': '64px',
+          'section-mobile': '64px',
+          'section-desktop': '96px',
+        },
+        fontFamily: {
+          'display': ['"Poppins"', 'sans-serif'],
+          'headline': ['"Poppins"', 'sans-serif'],
+          'body': ['"Poppins"', 'sans-serif'],
+          'label': ['"Poppins"', 'sans-serif'],
+          'caption': ['"Poppins"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+          'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        },
+        transitionDuration: {
+          'state-change': '150ms',
+          'surface-enter': '250ms',
+          'float-ambient': '6000ms',
+        },
+        transitionDelay: {
+          'state-change': '0ms',
+          'surface-enter': '0ms',
+          'float-ambient': '0ms',
+        },
+        transitionTimingFunction: {
+          'state-change': 'ease-out',
+          'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          'float-ambient': 'ease-in-out',
+        },
+      },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    </style>
+  </head>
+  <body class="bg-mist-50 text-ink-900 font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-mist-200">
+      <div class="max-w-[1280px] mx-auto px-container-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-md">
+          <span class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </span>
+          <span class="font-headline text-headline-sm text-ink-900">ggwebservice</span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-8">
+          <a href="#" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Accueil</a>
+          <a href="#services" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Services &amp; tarifs</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Nous contacter</a>
+        </nav>
+      </div>
+    </header>
+  
+    <main class="flex-1 py-section-desktop">
+      <div class="max-w-[1280px] mx-auto px-container-desktop grid grid-cols-12 gap-12 items-start">
+  
+        <!-- Sommaire latéral -->
+        <aside class="col-span-4 sticky top-28 p-6 rounded-card bg-white border border-mist-200 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-sm text-ink-900">Sommaire</h2>
+          <nav aria-label="Sections de la politique" class="flex flex-col gap-2 font-body text-body-sm">
+            <a href="#responsable" class="text-brand-700 font-medium min-h-[44px] inline-flex items-center">1. Responsable du traitement</a>
+            <a href="#donnees" class="text-ink-600 hover:text-brand-700 min-h-[44px] inline-flex items-center">2. Données collectées</a>
+            <a href="#finalites" class="text-ink-600 hover:text-brand-700 min-h-[44px] inline-flex items-center">3. Finalités et durée</a>
+            <a href="#droits" class="text-ink-600 hover:text-brand-700 min-h-[44px] inline-flex items-center">4. Vos droits</a>
+          </nav>
+        </aside>
+  
+        <!-- Texte juridique long-form (10% décoratif / 90% fonctionnel, max 60ch) -->
+        <article class="col-span-8 p-10 rounded-panel bg-white border border-mist-200 flex flex-col gap-8">
+          <header class="flex flex-col gap-3 border-b border-mist-200 pb-6">
+            <span class="font-caption text-caption text-brand-700 uppercase tracking-wider">Informations légales</span>
+            <h1 class="font-headline text-headline-lg text-ink-900">Politique de confidentialité</h1>
+            <p class="font-body text-body-sm text-ink-600">Dernière mise à jour : à compléter lors de la mise en ligne.</p>
+          </header>
+  
+          <section id="responsable" class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-900">1. Responsable du traitement</h2>
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch]">
+              Le présent site est édité par <strong>ggwebservice</strong>, joignable à l&#39;adresse postale [VOTRE ADRESSE], par e-mail à [VOTRE ADRESSE E-MAIL] et par téléphone au [VOTRE TÉLÉPHONE].
+            </p>
+          </section>
+  
+          <section id="donnees" class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-900">2. Données collectées</h2>
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch]">
+              Nous collectons uniquement les informations que vous saisissez volontairement via le formulaire de contact (nom, adresse e-mail, message) et le formulaire d&#39;inscription à la newsletter de lancement (adresse e-mail).
+            </p>
+          </section>
+  
+          <section id="finalites" class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-900">3. Finalités et durée de conservation</h2>
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch]">
+              Vos données servent exclusivement à répondre à vos demandes de renseignements ou à vous avertir lors du lancement de nos services. Elles ne sont ni vendues ni cédées à des tiers et sont conservées pendant la durée nécessaire au traitement de votre demande.
+            </p>
+          </section>
+  
+          <section id="droits" class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-ink-900">4. Vos droits</h2>
+            <p class="font-body text-body-md text-ink-600 max-w-[60ch]">
+              Vous disposez d&#39;un droit d&#39;accès, de rectification, d&#39;opposition et de suppression de vos données personnelles. Pour l&#39;exercer, écrivez-nous à [VOTRE ADRESSE E-MAIL].
+            </p>
+          </section>
+        </article>
+  
+      </div>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer class="bg-ink-900 text-white py-16">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-white">ggwebservice</span>
+          <p class="font-body text-body-sm text-brand-100 max-w-sm">Un service taillé à la mesure de votre business</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Contact</h3>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE E-MAIL]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE TÉLÉPHONE]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE]</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Légal</h3>
+          <a href="#" aria-current="page" class="font-body text-body-sm text-white underline">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+  
+  </body></html>

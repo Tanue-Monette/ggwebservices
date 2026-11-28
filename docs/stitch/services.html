@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services et tarifs (Desktop 1280) — ggwebservice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'white': '#FFFFFF',
+          'brand-50': '#F0FDFA',
+          'brand-100': '#CCFBF1',
+          'brand-200': '#99F6E4',
+          'brand-300': '#5EEAD4',
+          'brand-700': '#0F766E',
+          'brand-800': '#115E59',
+          'brand-900': '#134E4A',
+          'plum-50': '#FDF4FF',
+          'plum-100': '#FAE8FF',
+          'plum-200': '#F5D0FE',
+          'plum-700': '#A21CAF',
+          'plum-800': '#86198F',
+          'gold-100': '#FEF9C3',
+          'gold-200': '#FEF08A',
+          'gold-500': '#EAB308',
+          'gold-600': '#CA8A04',
+          'gold-800': '#854D0E',
+          'mist-50': '#F6FBFA',
+          'mist-100': '#E0F5F1',
+          'mist-200': '#CDE6E2',
+          'ink-600': '#4B5F5D',
+          'ink-900': '#0F2A28',
+          'success': '#15803D',
+          'danger': '#B91C1C',
+        },
+        borderRadius: {
+          'sm': '8px',
+          'md': '12px',
+          'card': '20px',
+          'panel': '28px',
+          'full': '9999px',
+        },
+        spacing: {
+          'base': '4px',
+          'gutter-xs': '8px',
+          'gutter-sm': '12px',
+          'gutter-md': '16px',
+          'gutter-lg': '24px',
+          'gutter-xl': '32px',
+          'container-mobile': '16px',
+          'container-tablet': '24px',
+          'container-desktop': '64px',
+          'section-mobile': '64px',
+          'section-desktop': '96px',
+        },
+        fontFamily: {
+          'display': ['"Poppins"', 'sans-serif'],
+          'headline': ['"Poppins"', 'sans-serif'],
+          'body': ['"Poppins"', 'sans-serif'],
+          'label': ['"Poppins"', 'sans-serif'],
+          'caption': ['"Poppins"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+          'headline-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+          'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        },
+        transitionDuration: {
+          'state-change': '150ms',
+          'surface-enter': '250ms',
+          'float-ambient': '6000ms',
+        },
+        transitionDelay: {
+          'state-change': '0ms',
+          'surface-enter': '0ms',
+          'float-ambient': '0ms',
+        },
+        transitionTimingFunction: {
+          'state-change': 'ease-out',
+          'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          'float-ambient': 'ease-in-out',
+        },
+      },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-mist-50 text-ink-900 font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white border-b border-mist-200">
+      <div class="max-w-[1280px] mx-auto px-container-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-md">
+          <span class="w-10 h-10 rounded-full bg-brand-700 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </span>
+          <span class="font-headline text-headline-sm text-ink-900">ggwebservice</span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-8">
+          <a href="#" class="font-label text-label-sm text-ink-900 hover:text-brand-700 min-h-[44px] inline-flex items-center">Accueil</a>
+          <a href="#" aria-current="page" class="font-label text-label-sm text-brand-700 min-h-[44px] inline-flex items-center">Services &amp; tarifs</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand-700 text-white font-label text-label-sm hover:bg-brand-800">Nous contacter</a>
+        </nav>
+      </div>
+    </header>
+  
+    <main class="flex-1">
+      <!-- INTRO -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-mist-50 to-plum-50 py-section-desktop">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-12 w-80 h-80 rounded-full bg-brand-100 opacity-70"></div>
+        <div class="relative max-w-[1280px] mx-auto px-container-desktop flex flex-col gap-4 max-w-3xl">
+          <span class="font-label text-label-sm text-brand-700">Nos forfaits</span>
+          <h1 class="font-headline text-headline-lg text-ink-900 text-balance">Des services adaptés à votre activité locale</h1>
+          <p class="font-body text-body-md text-ink-600 max-w-[60ch]">Choisissez l&#39;accompagnement qui correspond à vos objectifs de visibilité sur Google et Google Maps.</p>
+        </div>
+      </section>
+  
+      <!-- PRICING PLANS (3 colonnes desktop) -->
+      <section class="bg-white py-section-mobile md:py-section-desktop">
+        <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <!-- Plan 1 -->
+          <article class="flex flex-col justify-between gap-8 p-8 rounded-card bg-white border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+            <div class="flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-ink-900">[NOM DU PLAN]</h2>
+              <p class="font-headline text-headline-md text-ink-900">[PRIX PLAN 1]</p>
+              <p class="font-body text-body-sm text-ink-600">Mise en place essentielle de votre présence locale.</p>
+              <ul class="flex flex-col gap-2.5 pt-3 font-body text-body-sm text-ink-600">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Création ou reprise de fiche Google Business Profile</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Vérification des coordonnées et horaires</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-brand-700 text-white font-label text-label-lg hover:bg-brand-800">Choisir ce forfait</a>
+          </article>
+  
+          <!-- Plan 2 (Recommandé — seul bouton gold-600) -->
+          <article class="flex flex-col justify-between gap-8 p-8 rounded-card bg-white border-2 border-plum-700 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-ink-900">[NOM DU PLAN]</h2>
+                <span class="px-3 py-1 rounded-full bg-plum-700 text-white font-caption text-caption">Recommandé</span>
+              </div>
+              <p class="font-headline text-headline-md text-ink-900">[PRIX PLAN 2]</p>
+              <p class="font-body text-body-sm text-ink-600">Optimisation complète sur Google Maps et gestion des avis.</p>
+              <ul class="flex flex-col gap-2.5 pt-3 font-body text-body-sm text-ink-600">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Tout ce qui est inclus dans le plan 1</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Optimisation Google Maps et mots-clés locaux</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Suivi et réponses aux avis Google</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-gold-600 text-ink-900 font-label text-label-lg hover:bg-gold-500">Choisir ce forfait</a>
+          </article>
+  
+          <!-- Plan 3 -->
+          <article class="flex flex-col justify-between gap-8 p-8 rounded-card bg-white border border-mist-200 shadow-[0_8px_24px_rgba(15,118,110,0.12)]">
+            <div class="flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-ink-900">[NOM DU PLAN]</h2>
+              <p class="font-headline text-headline-md text-ink-900">[PRIX PLAN 3]</p>
+              <p class="font-body text-body-sm text-ink-600">Accompagnement sur mesure pour plusieurs établissements.</p>
+              <ul class="flex flex-col gap-2.5 pt-3 font-body text-body-sm text-ink-600">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Gestion multi-fiches Google Business Profile</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-brand-700" aria-hidden="true">check_circle</span><span>Accompagnement mensuel dédié</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-brand-700 text-white font-label text-label-lg hover:bg-brand-800">Nous contacter</a>
+          </article>
+        </div>
+      </section>
+  
+      <!-- CE QUI EST INCLUS -->
+      <section class="bg-mist-100 py-section-desktop border-y border-mist-200">
+        <div class="max-w-[1280px] mx-auto px-container-desktop flex flex-col gap-10">
+          <h2 class="font-headline text-headline-md text-ink-900">Ce qui est inclus</h2>
+          <div class="grid grid-cols-3 gap-8">
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex flex-col gap-3">
+              <span class="material-symbols-outlined text-[28px] text-brand-700" aria-hidden="true">tune</span>
+              <h3 class="font-headline text-headline-sm text-ink-900">Paramétrage complet</h3>
+              <p class="font-body text-body-sm text-ink-600">Catégories principales et secondaires, zone desservie, services et description claire.</p>
+            </div>
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex flex-col gap-3">
+              <span class="material-symbols-outlined text-[28px] text-brand-700" aria-hidden="true">explore</span>
+              <h3 class="font-headline text-headline-sm text-ink-900">Visibilité Google Maps</h3>
+              <p class="font-body text-body-sm text-ink-600">Mise en cohérence de vos informations locales pour faciliter la découverte par vos clients.</p>
+            </div>
+            <div class="p-6 rounded-card bg-white border border-mist-200 flex flex-col gap-3">
+              <span class="material-symbols-outlined text-[28px] text-brand-700" aria-hidden="true">forum</span>
+              <h3 class="font-headline text-headline-sm text-ink-900">Gestion des avis Google</h3>
+              <p class="font-body text-body-sm text-ink-600">Réponses professionnelles aux avis clients et méthode simple pour en recueillir davantage.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- FAQ -->
+      <section class="bg-white py-section-desktop">
+        <div class="max-w-[1280px] mx-auto px-container-desktop grid grid-cols-12 gap-12">
+          <div class="col-span-4">
+            <h2 class="font-headline text-headline-md text-ink-900">Questions fréquentes</h2>
+          </div>
+          <div class="col-span-8 flex flex-col gap-4">
+            <details open class="group rounded-card bg-mist-50 border border-mist-200 p-6">
+              <summary class="flex items-center justify-between gap-4 min-h-[44px] cursor-pointer list-none font-headline text-headline-sm text-ink-900">
+                <span>Est-ce adapté à mon activité locale ?</span>
+                <span class="material-symbols-outlined text-[24px] text-brand-700" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 font-body text-body-md text-ink-600 max-w-[60ch]">Oui, nos services sont pensés pour les restaurants, commerces, cabinets, artisans et prestataires de proximité.</p>
+            </details>
+            <details class="group rounded-card bg-mist-50 border border-mist-200 p-6">
+              <summary class="flex items-center justify-between gap-4 min-h-[44px] cursor-pointer list-none font-headline text-headline-sm text-ink-900">
+                <span>Dois-je avoir des connaissances techniques ?</span>
+                <span class="material-symbols-outlined text-[24px] text-brand-700" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 font-body text-body-md text-ink-600 max-w-[60ch]">Non. Vous vous consacrez à votre métier et nous prenons en charge la configuration et le suivi.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+  
+      <!-- CTA BAND -->
+      <section class="bg-brand-900 text-white py-section-desktop">
+        <div class="max-w-[1280px] mx-auto px-container-desktop flex items-center justify-between gap-8">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-white">Prêt à développer votre visibilité locale ?</h2>
+            <p class="font-body text-body-md text-brand-100">Échangeons sur vos besoins et trouvons le forfait adapté à votre entreprise.</p>
+          </div>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-plum-700 text-white font-label text-label-lg hover:bg-plum-800 shrink-0">Nous contacter</a>
+        </div>
+      </section>
+    </main>
+  
+    <!-- FOOTER -->
+    <footer class="bg-ink-900 text-white py-16">
+      <div class="max-w-[1280px] mx-auto px-container-mobile md:px-container-desktop grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-white">ggwebservice</span>
+          <p class="font-body text-body-sm text-brand-100 max-w-sm">Un service taillé à la mesure de votre business</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Contact</h3>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE E-MAIL]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE TÉLÉPHONE]</p>
+          <p class="font-body text-body-sm text-brand-100">[VOTRE ADRESSE]</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-white">Légal</h3>
+          <a href="#" class="font-body text-body-sm text-brand-200 underline">Politique de confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+  
+  </body></html>
