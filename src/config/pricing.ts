@@ -1,5 +1,6 @@
 export type Plan = {
   id: string
+  tier: string
   name: string
   price: string
   currency: string
@@ -11,57 +12,115 @@ export type Plan = {
   recommended?: boolean
 }
 
-// TODO(owner): confirm plan names, prices, currency, period, descriptions, and features.
 export const plans: Plan[] = [
   {
     id: 'plan-1',
-    name: '[NOM DU PLAN]',
-    price: '[PRIX PLAN 1]',
-    currency: '[DEVISE]',
-    period: '[PÉRIODE]',
-    // TODO(owner): confirm
-    description: 'Mise en place essentielle de votre présence locale.',
+    tier: 'BASIC',
+    name: 'CONTRÔLE FICHE',
+    price: '196',
+    currency: 'CAD',
+    period: 'paiement unique',
+    description: '',
     features: [
-      // TODO(owner): confirm
-      'Création ou reprise de fiche Google Business Profile',
-      'Vérification des coordonnées et horaires',
+      "Contrôle de la fiche par l'IA",
+      'Suivi robotisé',
+      'Reporting mensuel',
+      'Interaction avec les visiteurs',
     ],
-    ctaLabel: 'Choisir ce forfait',
-    ctaHref: '/checkout',
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-1',
   },
   {
     id: 'plan-2',
-    name: '[NOM DU PLAN]',
-    price: '[PRIX PLAN 2]',
-    currency: '[DEVISE]',
-    period: '[PÉRIODE]',
-    recommended: true,
-    // TODO(owner): confirm
-    description: 'Optimisation complète sur Google Maps et gestion des avis.',
+    tier: 'SPÉCIAL',
+    name: 'SUPPRESSION DES INFORMATIONS PRIVÉES',
+    price: '225',
+    currency: 'CAD',
+    period: 'paiement unique',
+    description:
+      "Suppression des informations privées de l'entreprise sur tous les sites d'annonces :",
     features: [
-      // TODO(owner): confirm
-      'Tout ce qui est inclus dans le plan 1',
-      'Optimisation Google Maps et mots-clés locaux',
-      'Suivi et réponses aux avis Google',
+      'MapQuest',
+      'Pages Jaunes',
+      'Anugo',
+      '411 Habitations',
+      'Sites de la municipalité',
     ],
-    ctaLabel: 'Choisir ce forfait',
-    ctaHref: '/checkout',
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-2',
   },
   {
     id: 'plan-3',
-    name: '[NOM DU PLAN]',
-    price: '[PRIX PLAN 3]',
-    currency: '[DEVISE]',
-    period: '[PÉRIODE]',
-    // TODO(owner): confirm
-    description: 'Accompagnement sur mesure pour plusieurs établissements.',
+    tier: 'STANDARD',
+    name: 'SÉCURITÉ AVANCÉE',
+    price: '265',
+    currency: 'CAD',
+    period: 'paiement unique',
+    description: '',
     features: [
-      // TODO(owner): confirm
-      'Gestion multi-fiches Google Business Profile',
-      'Accompagnement mensuel dédié',
+      'Avis négatifs',
+      'Photos indésirables',
+      'Vidéos',
+      'Site de réservation non autorisé',
+      'Réseaux sociaux',
     ],
-    ctaLabel: 'Nous contacter',
-    ctaHref: '/contact',
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-3',
+  },
+  {
+    id: 'plan-4',
+    tier: 'AVANCÉ',
+    name: 'OPTIMISATION PRO',
+    price: '299',
+    currency: 'CAD',
+    period: 'paiement trimestriel',
+    description: '',
+    recommended: true,
+    features: [
+      'Analyse de performance',
+      'Mises à jour mensuelles réalisées avec IA',
+      'Annonce régulière',
+      'Visites virtuelles intérieures et extérieures',
+    ],
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-4',
+  },
+  {
+    id: 'plan-5',
+    tier: 'PREMIUM',
+    name: 'SEO LOCAL ET INTERNATIONAL',
+    price: '399',
+    currency: 'CAD',
+    period: 'paiement trimestriel',
+    description: '',
+    features: [
+      '24 pays',
+      'Mots clés testés',
+      'Ajout des zones desservies',
+      'Rapport mensuel',
+      'Référencement fiche Google + site web',
+    ],
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-5',
+  },
+  {
+    id: 'plan-6',
+    tier: 'ELITE',
+    name: 'SITE WEB',
+    price: '783',
+    currency: 'CAD',
+    period: 'par projet',
+    description: '',
+    features: [
+      'Site web de 5 pages',
+      'Maintenance',
+      'Design graphique offert',
+      'Hébergement',
+      'Mise à jour mensuelle',
+      'Support 24/7',
+    ],
+    ctaLabel: 'Activer licence',
+    ctaHref: '/checkout?plan=plan-6',
   },
 ]
 
@@ -69,7 +128,7 @@ export const plans: Plan[] = [
 export const orderPlaceholders = {
   planName: '[NOM DU PLAN]',
   planPrice: '[PRIX PLAN]',
-  currency: '[DEVISE]',
+  currency: 'CAD',
   taxes: '[TAXES]',
   total: '[TOTAL]',
   delay: '[DÉLAI]',
