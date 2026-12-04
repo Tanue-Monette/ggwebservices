@@ -10,11 +10,17 @@ export type SiteSkill = {
   verified: boolean
 }
 
+const contactEmail =
+  typeof import.meta.env.VITE_CONTACT_EMAIL === 'string' &&
+  import.meta.env.VITE_CONTACT_EMAIL.trim() !== ''
+    ? import.meta.env.VITE_CONTACT_EMAIL.trim()
+    : 'info@ggwebservice.ca'
+
 export const site = {
   name: 'ggwebservice',
   tagline: 'Un service taillé à la mesure de votre business',
   contact: {
-    email: '[VOTRE ADRESSE E-MAIL]',
+    email: contactEmail,
     phone: '[VOTRE TÉLÉPHONE]',
     address: '[VOTRE ADRESSE]',
     // TODO(owner): confirm opening hours
