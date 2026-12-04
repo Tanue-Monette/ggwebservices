@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { logo } from '@/assets'
 import { site } from '@/config/site'
 import { cx } from '@/design-system/cx'
 
@@ -11,7 +12,17 @@ export function Footer({ className }: Props) {
     <footer className={cx('bg-ink-900 text-white', className)}>
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-6 lg:px-16">
         <div className="max-w-[60ch]">
-          <p className="text-lg font-semibold">{site.name}</p>
+          <p className="inline-flex items-center gap-2.5 text-lg font-semibold">
+            <img
+              src={logo.main}
+              alt=""
+              width={40}
+              height={40}
+              className="size-10 rounded-lg"
+              decoding="async"
+            />
+            <span>{site.name}</span>
+          </p>
           <p className="mt-2 text-mist-300">{site.tagline}</p>
         </div>
 

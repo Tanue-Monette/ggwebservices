@@ -164,3 +164,72 @@ export function IconCall(props: IconProps) {
     </IconBase>
   )
 }
+
+/** arrow_forward */
+export function IconArrowForward(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </IconBase>
+  )
+}
+
+/** verified */
+export function IconVerified(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3 14.2 5.1 17.1 4.6 17.8 7.5 20.5 9 19.5 11.8 21 14.5 18.2 15.6 17.8 18.5 14.9 18.2 12 20.5 9.1 18.2 6.2 18.5 5.8 15.6 3 14.5 4.5 11.8 3.5 9 6.2 7.5 6.9 4.6 9.8 5.1 12 3z" />
+      <path d="m9 12 2 2 4-4" />
+    </IconBase>
+  )
+}
+
+/** directions */
+export function IconDirections(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="m12 3 9 9-9 9-9-9 9-9z" />
+      <path d="M12 8v5h3" />
+    </IconBase>
+  )
+}
+
+/** public / globe */
+export function IconGlobe(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+    </IconBase>
+  )
+}
+
+/** campaign */
+export function IconCampaign(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M4 10v4h3l5 4V6L7 10H4z" />
+      <path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7 7 0 0 1 0 12" />
+    </IconBase>
+  )
+}
+
+/** notifications_active */
+export function IconNotifications(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 4a5 5 0 0 0-5 5v2.5L5 14v1h14v-1l-2-2.5V9a5 5 0 0 0-5-5z" />
+      <path d="M10 17a2 2 0 0 0 4 0M18 4l2 2M20 4l-2 2" />
+    </IconBase>
+  )
+}
+
+/** trending_up */
+export function IconTrendingUp(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3 17 10 10l4 4 7-7" />
+      <path d="M14 7h7v7" />
+    </IconBase>
+  )
+}

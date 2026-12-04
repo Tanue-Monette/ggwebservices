@@ -43,7 +43,19 @@ export const homeCopy = {
   lead: "Vous vous dédiez à votre business et nous nous chargeons de vous positionner parmi les meilleurs résultats de recherche Google liés à votre secteur d'activité.",
   primaryCta: 'Découvrez nos services',
   secondaryCta: 'Nous contacter',
-  illustrationCaption: 'Visibilité locale Google Maps',
+  trustPrimary: '100% orienté résultats locaux',
+  trustSecondary: 'Accompagnement indépendant',
+  // Illustrative mock only — not real client metrics.
+  previewBadge: 'Google Pack Local Activé',
+  previewPinLabel: 'N°1 Local',
+  previewBusinessName: 'Votre Établissement',
+  previewBusinessMeta: 'Commerce de proximité • Lyon, FR',
+  previewOpenLabel: 'Ouvert',
+  previewRating: 5,
+  previewReviewCountLabel: '(148 avis vérifiés)',
+  previewMetricPrefix: 'Visibilité locale accrue de',
+  previewMetricHighlight: '+310%',
+  previewMetricAccent: 'Impact direct CA',
   whyTitle: 'Pourquoi nous ?',
   // TODO(owner): confirm
   whyLead:
@@ -53,6 +65,9 @@ export const homeCopy = {
   newsletterDescription:
     'Restez informé de nos forfaits et services grâce à notre newsletter.',
   newsletterSubmit: 'Me notifier',
+  newsletterSuccess:
+    'Merci ! Vous serez le premier informé du déploiement officiel de nos offres.',
+  newsletterPrivacy: 'Zéro spam. Désinscription à tout moment en un clic.',
   metaDescription:
     'Visibilité locale Google : Google Business Profile, Google Maps et gestion des avis pour votre entreprise.',
 } as const

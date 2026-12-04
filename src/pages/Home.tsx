@@ -3,11 +3,12 @@ import { Link } from 'react-router'
 import { site } from '@/config/site'
 import { homeCopy, homeWhyCards } from '@/content/home'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
+import { HeroLocalPreview } from '@/design-system/components/HeroLocalPreview'
 import { NewsletterBand } from '@/design-system/components/NewsletterBand'
+import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { ServiceCard } from '@/design-system/components/ServiceCard'
-import { Blob, ContourLines, DotGrid, PinPulse } from '@/design-system/decor'
-import { IconMap, IconStar, IconStorefront } from '@/design-system/icons'
+import { IconArrowForward, IconForum, IconMap, IconStar, IconStorefront } from '@/design-system/icons'
 import { setPageMeta } from '@/lib/pageMeta'
 import { subscribeNewsletter } from '@/services/newsletter'
 
@@ -16,6 +17,24 @@ const whyIcons = {
   map: <IconMap className="size-6" />,
   star: <IconStar className="size-6" />,
 } as const
+
+function TrustStars() {
+  return (
+    <span className="inline-flex text-gold-600" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, index) => (
+        <svg
+          key={index}
+          className="size-[18px]"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </span>
+  )
+}
 
 export function Home() {
   useEffect(() => {
@@ -29,72 +48,134 @@ export function Home() {
         decor="rich"
         decoration={
           <>
-            <Blob
-              tone="brand"
-              className="hidden size-72 opacity-70 blur-none md:block -top-24 -right-8 lg:size-[28rem]"
+            <div
+              aria-hidden="true"
+              className="decor pointer-events-none absolute inset-0 select-none opacity-30"
+            >
+              <svg
+                className="size-full"
+                viewBox="0 0 1440 820"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <path
+                  d="M-80 120C180 90 320 280 620 240C920 200 1140 70 1480 180"
+                  stroke="var(--color-brand-700)"
+                  strokeDasharray="6 6"
+                  strokeWidth="1.2"
+                  opacity="0.35"
+                />
+                <path
+                  d="M-40 260C220 230 460 410 760 360C1060 310 1200 180 1520 310"
+                  stroke="var(--color-brand-700)"
+                  strokeWidth="1"
+                  opacity="0.25"
+                />
+                <path
+                  d="M-100 440C160 400 380 580 700 520C1020 460 1280 340 1560 480"
+                  stroke="var(--color-brand-700)"
+                  strokeWidth="1.2"
+                  opacity="0.2"
+                />
+              </svg>
+            </div>
+            <div
+              aria-hidden="true"
+              className="decor pointer-events-none absolute top-8 left-[12%] size-64 rounded-full bg-brand-700/5 blur-3xl"
             />
-            <DotGrid className="bottom-8 right-4 size-32 opacity-40 md:right-16 md:size-48" />
+            <div
+              aria-hidden="true"
+              className="decor pointer-events-none absolute top-24 right-[8%] size-80 rounded-full bg-plum-700/5 blur-3xl"
+            />
           </>
         }
+        className="pb-8 md:pb-12"
+        animate={false}
       >
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 self-start rounded-full border border-mist-200 bg-white px-4 py-1.5">
+          <Reveal className="flex flex-col items-start gap-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 self-start rounded-full bg-mist-100 px-4 py-1.5 text-brand-700 shadow-sm">
               <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="absolute inline-flex size-full rounded-full bg-brand-300 opacity-75 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]" />
+                <span className="absolute inline-flex size-full rounded-full bg-brand-700 opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-brand-700" />
               </span>
-              <span className="text-sm font-medium text-ink-900">{homeCopy.eyebrow}</span>
+              <span className="text-xs font-semibold tracking-wider uppercase">
+                {homeCopy.eyebrow}
+              </span>
             </div>
 
-            <h1 className="text-(length:--text-display) font-bold leading-[1.1] text-balance text-ink-900">
+            <h1 className="max-w-xl text-(length:--text-display) font-bold leading-[1.1] tracking-tight text-balance text-ink-900">
               {homeCopy.title}
             </h1>
 
-            <p className="max-w-[60ch] text-pretty text-base text-ink-600">{homeCopy.lead}</p>
+            <p className="max-w-[58ch] text-pretty text-lg leading-relaxed text-ink-600">
+              {homeCopy.lead}
+            </p>
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 to="/services"
-                className={buttonClassName({ variant: 'accent', size: 'lg' })}
+                className={buttonClassName({
+                  variant: 'accent',
+                  size: 'lg',
+                  className:
+                    'bg-gold-400 shadow-[0_12px_24px_-6px_rgba(202,138,4,0.35)] hover:bg-gold-500 hover:-translate-y-0.5',
+                })}
               >
-                {homeCopy.primaryCta}
+                <span>{homeCopy.primaryCta}</span>
+                <IconArrowForward className="size-5" />
               </Link>
               <Link
                 to="/contact"
-                className={buttonClassName({ variant: 'ghost', size: 'lg' })}
+                className={buttonClassName({
+                  variant: 'ghost',
+                  size: 'lg',
+                  className:
+                    'border-0 bg-mist-100 text-brand-700 shadow-sm hover:bg-mist-200',
+                })}
               >
-                {homeCopy.secondaryCta}
+                <IconForum className="size-5" />
+                <span>{homeCopy.secondaryCta}</span>
               </Link>
             </div>
-          </div>
 
-          <div className="relative flex items-center justify-center lg:col-span-5">
-            <div
-              aria-hidden="true"
-              className="relative flex aspect-square w-full max-w-md items-center justify-center overflow-hidden rounded-panel border border-mist-200 bg-white p-8 shadow-md"
-            >
-              <ContourLines className="inset-0 size-full opacity-60" />
-              <div className="relative flex flex-col items-center gap-4">
-                <PinPulse />
-                <p className="rounded-full border border-mist-200 bg-mist-50 px-5 py-2.5 text-sm font-medium text-ink-900">
-                  {homeCopy.illustrationCaption}
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1 text-sm text-ink-600">
+              <TrustStars />
+              <span className="font-semibold text-ink-900">{homeCopy.trustPrimary}</span>
+              <span className="inline-block size-1.5 rounded-full bg-mist-300" aria-hidden="true" />
+              <span>{homeCopy.trustSecondary}</span>
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={140} variant="scale" className="relative flex justify-center lg:col-span-6">
+            <HeroLocalPreview
+              badge={homeCopy.previewBadge}
+              pinLabel={homeCopy.previewPinLabel}
+              businessName={homeCopy.previewBusinessName}
+              businessMeta={homeCopy.previewBusinessMeta}
+              openLabel={homeCopy.previewOpenLabel}
+              rating={homeCopy.previewRating}
+              reviewCountLabel={homeCopy.previewReviewCountLabel}
+              metricPrefix={homeCopy.previewMetricPrefix}
+              metricHighlight={homeCopy.previewMetricHighlight}
+              metricAccent={homeCopy.previewMetricAccent}
+              className="motion-safe:animate-[float_8s_ease-in-out_infinite]"
+            />
+          </Reveal>
         </div>
       </Section>
 
-      <Section id="pourquoi-nous" background="white" decor="calm">
-        <div className="flex flex-col gap-4 max-w-2xl">
+      <Section id="pourquoi-nous" background="white" decor="calm" animate={false}>
+        <Reveal className="flex max-w-2xl flex-col gap-4">
           <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
             {homeCopy.whyTitle}
           </h2>
           <p className="max-w-[60ch] text-pretty text-base text-ink-600">{homeCopy.whyLead}</p>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {homeWhyCards.map((card) => (
             <ServiceCard
               key={card.id}
@@ -103,15 +184,15 @@ export function Home() {
               text={card.text}
               href="/services"
               tone={card.tone}
-              className="bg-mist-50 shadow-md"
+              className="bg-mist-50 shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
             />
           ))}
-        </div>
+        </Reveal>
       </Section>
 
       {site.stats.length > 0 || site.skills.length > 0 ? (
         <section className="border-y border-mist-200 bg-mist-100" aria-label={homeCopy.skillsTitle}>
-          <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 md:px-6 lg:px-16">
+          <Reveal className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 md:px-6 lg:px-16">
             {site.stats.length > 0 ? (
               <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {site.stats.map((stat) => (
@@ -131,9 +212,9 @@ export function Home() {
             {site.skills.length > 0 ? (
               <div className="flex flex-col gap-4">
                 <p className="text-sm font-medium text-ink-600">{homeCopy.skillsTitle}</p>
-                <ul className="flex flex-wrap gap-3">
+                <Reveal stagger className="flex flex-wrap gap-3">
                   {site.skills.map((skill) => (
-                    <li
+                    <div
                       key={skill.label}
                       className="inline-flex items-center gap-3 rounded-card border border-mist-200 bg-white px-4 py-2.5"
                     >
@@ -151,18 +232,21 @@ export function Home() {
                         </span>
                         <span className="text-xs font-medium text-ink-600">{skill.note}</span>
                       </span>
-                    </li>
+                    </div>
                   ))}
-                </ul>
+                </Reveal>
               </div>
             ) : null}
-          </div>
+          </Reveal>
         </section>
       ) : null}
 
       <NewsletterBand
         title={homeCopy.newsletterTitle}
         description={homeCopy.newsletterDescription}
+        submitLabel={homeCopy.newsletterSubmit}
+        successMessage={homeCopy.newsletterSuccess}
+        privacyNote={homeCopy.newsletterPrivacy}
         onSubmit={(email) => subscribeNewsletter({ email })}
       />
     </>

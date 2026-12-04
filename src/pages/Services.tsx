@@ -6,6 +6,7 @@ import { includedItems, servicesCopy, servicesFaq } from '@/content/services'
 import { Accordion } from '@/design-system/components/Accordion'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { PricingCard } from '@/design-system/components/PricingCard'
+import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { Blob } from '@/design-system/decor'
 import { IconExplore, IconForum, IconTune } from '@/design-system/icons'
@@ -38,8 +39,8 @@ export function Services() {
         </div>
       </Section>
 
-      <Section background="white" decor="calm">
-        <div className="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <Section background="white" decor="calm" animate={false}>
+        <Reveal stagger className="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => (
             <PricingCard
               key={plan.id}
@@ -51,22 +52,24 @@ export function Services() {
               ctaLabel={plan.ctaLabel}
               ctaHref={plan.ctaHref}
               recommended={plan.recommended}
-              className="shadow-md"
+              className="shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
             />
           ))}
-        </div>
+        </Reveal>
       </Section>
 
       <section className="border-y border-mist-200 bg-mist-100">
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 md:px-6 md:py-24 lg:px-16">
-          <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
-            {servicesCopy.includedTitle}
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+              {servicesCopy.includedTitle}
+            </h2>
+          </Reveal>
+          <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {includedItems.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col gap-3 rounded-card border border-mist-200 bg-white p-6"
+                className="flex flex-col gap-3 rounded-card border border-mist-200 bg-white p-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
               >
                 <span className="text-brand-700" aria-hidden="true">
                   {includedIcons[item.icon]}
@@ -75,7 +78,7 @@ export function Services() {
                 <p className="max-w-[60ch] text-sm text-ink-600">{item.text}</p>
               </article>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -93,7 +96,7 @@ export function Services() {
       </Section>
 
       <section className="bg-brand-900 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-16 md:px-6 md:py-24 lg:flex-row lg:items-center lg:justify-between lg:px-16">
+        <Reveal className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-16 md:px-6 md:py-24 lg:flex-row lg:items-center lg:justify-between lg:px-16">
           <div className="max-w-[60ch]">
             <h2 className="text-(length:--text-h2) font-bold leading-tight">
               {servicesCopy.ctaTitle}
@@ -110,7 +113,7 @@ export function Services() {
           >
             {servicesCopy.ctaLabel}
           </Link>
-        </div>
+        </Reveal>
       </section>
     </>
   )

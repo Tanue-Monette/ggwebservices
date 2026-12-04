@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { logo } from '@/assets'
 import { site } from '@/config/site'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { cx } from '@/design-system/cx'
@@ -63,9 +64,17 @@ export function Navbar({ className }: Props) {
       >
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center text-base font-bold text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          className="inline-flex min-h-11 items-center gap-2.5 text-base font-bold text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
         >
-          {site.name}
+          <img
+            src={logo.main}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 rounded-lg"
+            decoding="async"
+          />
+          <span>{site.name}</span>
         </Link>
 
         <ul className="hidden items-center gap-2 md:flex">
@@ -113,7 +122,17 @@ export function Navbar({ className }: Props) {
         onClose={handleDialogClose}
       >
         <div className="flex h-16 items-center justify-between border-b border-mist-200 px-4">
-          <p className="font-bold text-ink-900">{site.name}</p>
+          <p className="inline-flex items-center gap-2.5 font-bold text-ink-900">
+            <img
+              src={logo.main}
+              alt=""
+              width={40}
+              height={40}
+              className="size-10 rounded-lg"
+              decoding="async"
+            />
+            <span>{site.name}</span>
+          </p>
           <button
             type="button"
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border-2 border-brand-700 text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"

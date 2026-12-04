@@ -5,6 +5,7 @@ import { Button } from '@/design-system/components/Button'
 import { Checkbox } from '@/design-system/components/Checkbox'
 import { Field } from '@/design-system/components/Field'
 import { MapEmbed } from '@/design-system/components/MapEmbed'
+import { Reveal } from '@/design-system/components/Reveal'
 import { TextareaField } from '@/design-system/components/TextareaField'
 import { IconCall, IconMail, IconPin, IconSchedule } from '@/design-system/icons'
 import { cx } from '@/design-system/cx'
@@ -101,18 +102,22 @@ export function Contact() {
 
   return (
     <section data-decor="calm" className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24 lg:px-16">
-      <div className="flex max-w-2xl flex-col gap-3">
+      <Reveal className="flex max-w-2xl flex-col gap-3">
         <h1 className="text-(length:--text-h1) font-bold leading-tight text-ink-900">
           {contactCopy.title}
         </h1>
         <p className="max-w-[60ch] text-pretty text-base text-ink-600">{contactCopy.lead}</p>
-      </div>
+      </Reveal>
 
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
+        <Reveal
+          delay={80}
+          className="lg:col-span-7"
+        >
         <form
           noValidate
           onSubmit={handleSubmit}
-          className="flex flex-col gap-5 rounded-panel border border-mist-200 bg-white p-6 shadow-md md:p-8 lg:col-span-7"
+          className="flex flex-col gap-5 rounded-panel border border-mist-200 bg-white p-6 shadow-md md:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <Field
@@ -209,8 +214,9 @@ export function Contact() {
             {contactCopy.submitLabel}
           </Button>
         </form>
+        </Reveal>
 
-        <div className="flex flex-col gap-6 lg:col-span-5">
+        <Reveal delay={160} className="flex flex-col gap-6 lg:col-span-5">
           <section className="flex flex-col gap-4 rounded-card border border-mist-200 bg-white p-6 md:p-8">
             <h2 className="text-xl font-semibold text-ink-900">{contactCopy.detailsTitle}</h2>
             <ul className="flex flex-col gap-3 text-sm text-ink-600">
@@ -249,7 +255,7 @@ export function Contact() {
             fallbackHref={site.mapFallbackHref}
             placeholderCaption={`Google Maps — ${site.contact.address}`}
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   )
