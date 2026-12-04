@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import { site } from '@/config/site'
 import { contactCopy } from '@/content/contact'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
+import { OpenStreetMap } from '@/design-system/components/OpenStreetMap'
 import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
-import { Blob, ContourLines, PinPulse } from '@/design-system/decor'
+import { Blob } from '@/design-system/decor'
 import { IconCall, IconMail, IconPin, IconSchedule } from '@/design-system/icons'
 import { setPageMeta } from '@/lib/pageMeta'
 
@@ -30,12 +31,6 @@ export function Contact() {
   const mapsHref = isPlaceholder(addressValue)
     ? site.mapFallbackHref
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressValue)}`
-
-  const embedSrc = site.mapEmbedSrc.trim()
-    ? site.mapEmbedSrc.trim()
-    : !isPlaceholder(addressValue)
-      ? `https://maps.google.com/maps?q=${encodeURIComponent(addressValue)}&output=embed`
-      : ''
 
   return (
     <>
@@ -82,7 +77,7 @@ export function Contact() {
         </div>
       </Section>
 
-      {/* Contact Info Cards + Google Map */}
+      {/* Contact Info Cards + OpenStreetMap */}
       <Section background="white" decor="calm">
         <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <a
@@ -135,39 +130,20 @@ export function Contact() {
           </div>
         </Reveal>
 
-        {/* Google Map with ggwebservice Logo */}
+        {/* OpenStreetMap with ggwebservice Logo Pin */}
         <Reveal delay={120} className="mt-10">
           <div className="relative overflow-hidden rounded-card border border-mist-200 bg-mist-100 shadow-md">
-            {embedSrc ? (
-              <iframe
-                title={contactCopy.mapTitle}
-                src={embedSrc}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-80 w-full border-0 md:h-96"
-              />
-            ) : (
-              <div
-                role="img"
-                aria-label={contactCopy.mapTitle}
-                className="relative flex h-80 w-full flex-col items-center justify-center gap-4 p-6 md:h-96"
-              >
-                <ContourLines className="inset-0 size-full opacity-40" />
-                <div className="relative flex flex-col items-center gap-2">
-                  <div className="flex size-14 items-center justify-center rounded-2xl border-2 border-brand-700 bg-white p-2 shadow-lg">
-                    <img
-                      src="/apple-touch-icon.png"
-                      alt={`${site.name} logo`}
-                      className="size-full object-contain"
-                    />
-                  </div>
-                  <PinPulse />
-                </div>
-              </div>
-            )}
+            <OpenStreetMap
+              lat={site.mapLocation.lat}
+              lng={site.mapLocation.lng}
+              zoom={site.mapLocation.zoom}
+              title={contactCopy.mapTitle}
+              popupTitle={site.name}
+              popupSubtitle={addressValue}
+            />
 
             {/* Floating ggwebservice Location Card */}
-            <div className="flex flex-col gap-3 border border-mist-200 bg-white/95 p-4 shadow-lg backdrop-blur-sm md:absolute md:top-4 md:left-4 md:max-w-xs md:rounded-card">
+            <div className="z-400 flex flex-col gap-3 border border-mist-200 bg-white/95 p-4 shadow-lg backdrop-blur-sm md:absolute md:top-4 md:right-4 md:max-w-xs md:rounded-card">
               <div className="flex items-center gap-3">
                 <img
                   src="/apple-touch-icon.png"

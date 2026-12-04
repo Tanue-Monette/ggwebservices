@@ -29,6 +29,12 @@ export const site = {
   /** Google Maps embed URL. Empty → placeholder panel via MapEmbed. */
   mapEmbedSrc: '',
   mapFallbackHref: 'https://maps.google.com',
+  /** OpenStreetMap coordinates (overridable via VITE_MAP_LAT / VITE_MAP_LNG). */
+  mapLocation: {
+    lat: Number(import.meta.env.VITE_MAP_LAT) || 45.5017,
+    lng: Number(import.meta.env.VITE_MAP_LNG) || -73.5673,
+    zoom: 15,
+  },
   /**
    * Owner-confirmed figures only. Leave empty to hide the Home stats section.
    * TODO(owner): confirm before publishing any number.
