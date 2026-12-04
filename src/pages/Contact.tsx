@@ -1,262 +1,200 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect } from 'react'
 import { site } from '@/config/site'
-import { contactCopy, contactServiceOptions } from '@/content/contact'
-import { Button } from '@/design-system/components/Button'
-import { Checkbox } from '@/design-system/components/Checkbox'
-import { Field } from '@/design-system/components/Field'
-import { MapEmbed } from '@/design-system/components/MapEmbed'
+import { contactCopy } from '@/content/contact'
+import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { Reveal } from '@/design-system/components/Reveal'
-import { TextareaField } from '@/design-system/components/TextareaField'
+import { Section } from '@/design-system/components/Section'
+import { Blob, ContourLines, PinPulse } from '@/design-system/decor'
 import { IconCall, IconMail, IconPin, IconSchedule } from '@/design-system/icons'
-import { cx } from '@/design-system/cx'
 import { setPageMeta } from '@/lib/pageMeta'
-import { sendContactMessage } from '@/services/contact'
 
-type FormErrors = {
-  name?: string
-  email?: string
-  service?: string
-  message?: string
-  consent?: string
+function isPlaceholder(value: string): boolean {
+  const trimmed = value.trim()
+  return trimmed.length === 0 || (trimmed.startsWith('[') && trimmed.endsWith(']'))
 }
 
 export function Contact() {
-  const serviceId = useId()
-  const serviceErrorId = `${serviceId}-error`
-  const nameRef = useRef<HTMLInputElement>(null)
-  const emailRef = useRef<HTMLInputElement>(null)
-  const serviceRef = useRef<HTMLSelectElement>(null)
-  const messageRef = useRef<HTMLTextAreaElement>(null)
-  const consentRef = useRef<HTMLInputElement>(null)
-
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [service, setService] = useState('')
-  const [message, setMessage] = useState('')
-  const [consent, setConsent] = useState(false)
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState<string | null>(null)
-  const [formError, setFormError] = useState<string | null>(null)
-
   useEffect(() => {
     setPageMeta(`${site.name} — Contact`, contactCopy.metaDescription)
   }, [])
 
-  function validate(): FormErrors {
-    const next: FormErrors = {}
-    if (!name.trim()) next.name = 'Veuillez saisir votre nom complet.'
-    if (!email.trim() || !email.includes('@')) next.email = 'Entrez une adresse e-mail valide'
-    if (!service) next.service = 'Veuillez sélectionner un service.'
-    if (!message.trim()) next.message = 'Veuillez préciser votre demande.'
-    if (!consent) next.consent = 'Acceptez les conditions pour continuer'
-    return next
-  }
+  const phoneValue = site.contact.phone
+  const emailValue = site.contact.email
+  const addressValue = site.contact.address
+  const hoursValue = isPlaceholder(site.contact.hours)
+    ? 'Équipe disponible 24 h/24'
+    : site.contact.hours
 
-  function focusFirstInvalid(next: FormErrors) {
-    if (next.name) nameRef.current?.focus()
-    else if (next.email) emailRef.current?.focus()
-    else if (next.service) serviceRef.current?.focus()
-    else if (next.message) messageRef.current?.focus()
-    else if (next.consent) consentRef.current?.focus()
-  }
+  const telHref = `tel:${phoneValue.replace(/[^+\d]/g, '') || phoneValue}`
+  const mailtoHref = `mailto:${emailValue}`
+  const mapsHref = isPlaceholder(addressValue)
+    ? site.mapFallbackHref
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressValue)}`
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setSuccess(null)
-    setFormError(null)
-
-    const next = validate()
-    setErrors(next)
-    if (Object.keys(next).length > 0) {
-      focusFirstInvalid(next)
-      return
-    }
-
-    setLoading(true)
-    try {
-      await sendContactMessage({
-        name: name.trim(),
-        email: email.trim(),
-        service,
-        message: message.trim(),
-        consent: true,
-      })
-      setSuccess(contactCopy.successMessage)
-      setName('')
-      setEmail('')
-      setService('')
-      setMessage('')
-      setConsent(false)
-      setErrors({})
-    } catch (err: unknown) {
-      const msg =
-        err && typeof err === 'object' && 'message' in err && typeof err.message === 'string'
-          ? err.message
-          : "L'envoi n'est pas disponible pour le moment"
-      setFormError(msg)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const embedSrc = site.mapEmbedSrc.trim()
+    ? site.mapEmbedSrc.trim()
+    : !isPlaceholder(addressValue)
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(addressValue)}&output=embed`
+      : ''
 
   return (
-    <section data-decor="calm" className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24 lg:px-16">
-      <Reveal className="flex max-w-2xl flex-col gap-3">
-        <h1 className="text-(length:--text-h1) font-bold leading-tight text-ink-900">
-          {contactCopy.title}
-        </h1>
-        <p className="max-w-[60ch] text-pretty text-base text-ink-600">{contactCopy.lead}</p>
-      </Reveal>
-
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
-        <Reveal
-          delay={80}
-          className="lg:col-span-7"
-        >
-        <form
-          noValidate
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-5 rounded-panel border border-mist-200 bg-white p-6 shadow-md md:p-8"
-        >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field
-              ref={nameRef}
-              label="Nom et prénom"
-              name="name"
-              autoComplete="name"
-              required
-              placeholder="Ex. Camille Martin"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              error={errors.name}
-            />
-            <Field
-              ref={emailRef}
-              label="Adresse e-mail"
-              type="email"
-              name="email"
-              autoComplete="email"
-              inputMode="email"
-              required
-              placeholder={site.contact.email}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              error={errors.email}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={serviceId} className="text-sm font-semibold text-ink-900">
-              Service souhaité
-            </label>
-            <select
-              ref={serviceRef}
-              id={serviceId}
-              name="service"
-              required
-              value={service}
-              onChange={(event) => setService(event.target.value)}
-              aria-invalid={errors.service ? true : undefined}
-              aria-describedby={errors.service ? serviceErrorId : undefined}
-              className={cx(
-                'min-h-12 rounded-full border-2 bg-white px-5 text-base text-ink-900',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700',
-                errors.service ? 'border-danger-700' : 'border-mist-200',
-              )}
+    <>
+      {/* Small Hero Header */}
+      <Section
+        background="hero"
+        decor="rich"
+        decoration={
+          <Blob
+            tone="brand"
+            className="hidden size-64 opacity-70 blur-none md:block -top-20 -right-12"
+          />
+        }
+      >
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+          <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
+            {contactCopy.eyebrow}
+          </p>
+          <h1 className="text-(length:--text-h1) font-bold leading-tight text-balance text-ink-900">
+            {contactCopy.titlePrefix}
+            <span className="text-brand-700">{contactCopy.titleHighlight}</span>
+          </h1>
+          <p className="max-w-[60ch] text-pretty text-base text-ink-600">{contactCopy.lead}</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a
+              href={telHref}
+              className={buttonClassName({
+                variant: 'primary',
+                size: 'lg',
+              })}
             >
-              <option value="">Sélectionnez un service</option>
-              {contactServiceOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            {errors.service ? (
-              <p id={serviceErrorId} role="alert" className="text-sm font-medium text-danger-700">
-                {errors.service}
-              </p>
-            ) : null}
+              {contactCopy.callCtaLabel}
+            </a>
+            <a
+              href={mailtoHref}
+              className={buttonClassName({
+                variant: 'secondary',
+                size: 'lg',
+              })}
+            >
+              {contactCopy.emailCtaLabel}
+            </a>
           </div>
+        </div>
+      </Section>
 
-          <TextareaField
-            ref={messageRef}
-            label="Votre message"
-            name="message"
-            required
-            placeholder="Précisez votre activité et votre demande…"
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-            error={errors.message}
-          />
-
-          <Checkbox
-            ref={consentRef}
-            name="consent"
-            checked={consent}
-            onChange={(event) => setConsent(event.target.checked)}
-            label="J'accepte que mes informations soient utilisées pour me recontacter."
-            error={errors.consent}
-          />
-
-          {formError ? (
-            <p role="alert" className="text-sm font-medium text-danger-700">
-              {formError}
+      {/* Contact Info Cards + Google Map */}
+      <Section background="white" decor="calm">
+        <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <a
+            href={telHref}
+            className="group flex flex-col items-center gap-3 rounded-card border border-mist-200 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-brand-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+              <IconCall className="size-6" />
+            </span>
+            <h2 className="text-base font-semibold text-ink-900">{contactCopy.phoneLabel}</h2>
+            <p className="text-sm font-medium text-ink-600 group-hover:text-brand-700">
+              {phoneValue}
             </p>
-          ) : null}
-          {success ? (
-            <p role="status" className="text-sm font-medium text-success-700">
-              {success}
-            </p>
-          ) : null}
+          </a>
 
-          <Button type="submit" variant="accent" size="lg" loading={loading} className="self-start">
-            {contactCopy.submitLabel}
-          </Button>
-        </form>
+          <a
+            href={mailtoHref}
+            className="group flex flex-col items-center gap-3 rounded-card border border-mist-200 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-brand-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+              <IconMail className="size-6" />
+            </span>
+            <h2 className="text-base font-semibold text-ink-900">{contactCopy.emailLabel}</h2>
+            <p className="text-sm font-medium break-all text-ink-600 group-hover:text-brand-700">
+              {emailValue}
+            </p>
+          </a>
+
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex flex-col items-center gap-3 rounded-card border border-mist-200 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-brand-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+              <IconPin className="size-6" />
+            </span>
+            <h2 className="text-base font-semibold text-ink-900">{contactCopy.addressLabel}</h2>
+            <p className="text-sm font-medium text-ink-600 group-hover:text-brand-700">
+              {addressValue}
+            </p>
+          </a>
+
+          <div className="flex flex-col items-center gap-3 rounded-card border border-mist-200 bg-white p-6 text-center shadow-sm">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <IconSchedule className="size-6" />
+            </span>
+            <h2 className="text-base font-semibold text-ink-900">{contactCopy.hoursLabel}</h2>
+            <p className="text-sm font-medium text-ink-600">{hoursValue}</p>
+          </div>
         </Reveal>
 
-        <Reveal delay={160} className="flex flex-col gap-6 lg:col-span-5">
-          <section className="flex flex-col gap-4 rounded-card border border-mist-200 bg-white p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-ink-900">{contactCopy.detailsTitle}</h2>
-            <ul className="flex flex-col gap-3 text-sm text-ink-600">
-              <li className="flex items-center gap-2.5">
-                <IconMail className="size-5 text-brand-700" />
-                <a
-                  href={`mailto:${site.contact.email}`}
-                  className="min-h-11 inline-flex items-center hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-                >
-                  {site.contact.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <IconCall className="size-5 text-brand-700" />
-                <a
-                  href={`tel:${site.contact.phone}`}
-                  className="min-h-11 inline-flex items-center hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-                >
-                  {site.contact.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5 py-2">
-                <IconPin className="mt-0.5 size-5 text-brand-700" />
-                <span>{site.contact.address}</span>
-              </li>
-              <li className="flex items-start gap-2.5 py-2">
-                <IconSchedule className="mt-0.5 size-5 text-brand-700" />
-                <span>{site.contact.hours}</span>
-              </li>
-            </ul>
-          </section>
+        {/* Google Map with ggwebservice Logo */}
+        <Reveal delay={120} className="mt-10">
+          <div className="relative overflow-hidden rounded-card border border-mist-200 bg-mist-100 shadow-md">
+            {embedSrc ? (
+              <iframe
+                title={contactCopy.mapTitle}
+                src={embedSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-80 w-full border-0 md:h-96"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={contactCopy.mapTitle}
+                className="relative flex h-80 w-full flex-col items-center justify-center gap-4 p-6 md:h-96"
+              >
+                <ContourLines className="inset-0 size-full opacity-40" />
+                <div className="relative flex flex-col items-center gap-2">
+                  <div className="flex size-14 items-center justify-center rounded-2xl border-2 border-brand-700 bg-white p-2 shadow-lg">
+                    <img
+                      src="/apple-touch-icon.png"
+                      alt={`${site.name} logo`}
+                      className="size-full object-contain"
+                    />
+                  </div>
+                  <PinPulse />
+                </div>
+              </div>
+            )}
 
-          <MapEmbed
-            title={contactCopy.mapTitle}
-            src={site.mapEmbedSrc}
-            fallbackHref={site.mapFallbackHref}
-            placeholderCaption={`Google Maps — ${site.contact.address}`}
-          />
+            {/* Floating ggwebservice Location Card */}
+            <div className="flex flex-col gap-3 border border-mist-200 bg-white/95 p-4 shadow-lg backdrop-blur-sm md:absolute md:top-4 md:left-4 md:max-w-xs md:rounded-card">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/apple-touch-icon.png"
+                  alt={`${site.name} logo`}
+                  className="size-10 shrink-0 rounded-lg border border-mist-200 bg-white object-contain p-1"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-ink-900">{site.name}</p>
+                  <p className="truncate text-xs text-ink-600">{addressValue}</p>
+                </div>
+              </div>
+              <a
+                href={mapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className={buttonClassName({
+                  variant: 'primary',
+                  size: 'sm',
+                  className: 'w-full',
+                })}
+              >
+                {contactCopy.openMapsLabel}
+              </a>
+            </div>
+          </div>
         </Reveal>
-      </div>
-    </section>
+      </Section>
+    </>
   )
 }
