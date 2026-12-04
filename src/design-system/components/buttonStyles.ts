@@ -1,7 +1,7 @@
 import { cx } from '@/design-system/cx'
 
 export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost'
-export type ButtonSize = 'md' | 'lg'
+export type ButtonSize = 'md' | 'lg' | 'sm'
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 ' +
@@ -18,6 +18,7 @@ const variants: Record<ButtonVariant, string> = {
 const sizes: Record<ButtonSize, string> = {
   md: 'min-h-11 px-6 text-sm',
   lg: 'min-h-12 px-8 text-base',
+  sm: 'min-h-10 px-4 text-sm',
 }
 
 export function buttonClassName({
