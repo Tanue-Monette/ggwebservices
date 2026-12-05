@@ -14,29 +14,53 @@ import { PricingCard } from '@/design-system/components/PricingCard'
 import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { Blob } from '@/design-system/decor'
-import { IconExplore, IconForum, IconTune } from '@/design-system/icons'
 import { setPageMeta } from '@/lib/pageMeta'
 
-const actionIcons = {
-  tune: <IconTune className="size-7" />,
-  explore: <IconExplore className="size-7" />,
-  ads: <IconForum className="size-7" />,
-  shield: (
-    <svg
-      aria-hidden="true"
-      className="size-7"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+const actionMedia = {
+  tune: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/fr/a/a4/Google-My-Business_logo.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+        alt="Google Business Profile"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
       />
-      <path d="M9.5 12l1.8 1.8 3.7-3.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    </div>
+  ),
+  explore: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/1280px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt="Google Maps"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ),
+  ads: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Ads_logo.svg/1920px-Google_Ads_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt="Google Ads"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ),
+  shield: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-brand-50 p-4 text-brand-700">
+      <svg
+        aria-hidden="true"
+        className="size-12"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+      </svg>
+    </div>
   ),
 } as const
 
@@ -186,9 +210,7 @@ export function Services() {
               key={item.id}
               className="flex flex-col gap-3 rounded-card border border-mist-200 bg-mist-50 p-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
             >
-              <span className="text-brand-700" aria-hidden="true">
-                {actionIcons[item.icon]}
-              </span>
+              {actionMedia[item.icon]}
               <h3 className="text-xl font-semibold text-ink-900">{item.title}</h3>
               <p className="max-w-[60ch] text-sm text-ink-600">{item.text}</p>
             </article>
@@ -233,8 +255,8 @@ export function Services() {
             >
               {servicesCopy.ctaPrimaryLabel}
             </a>
-            <Link
-              to="/contact"
+            <a
+              href={`mailto:${site.contact.email}`}
               className={buttonClassName({
                 variant: 'secondary',
                 size: 'lg',
@@ -242,7 +264,7 @@ export function Services() {
               })}
             >
               {servicesCopy.ctaSecondaryLabel}
-            </Link>
+            </a>
           </div>
         </Reveal>
       </section>

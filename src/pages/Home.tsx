@@ -8,7 +8,7 @@ import { NewsletterBand } from '@/design-system/components/NewsletterBand'
 import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { ServiceCard } from '@/design-system/components/ServiceCard'
-import { IconArrowForward, IconForum, IconMap, IconStar, IconStorefront } from '@/design-system/icons'
+import { IconArrowForward, IconForum, IconStar } from '@/design-system/icons'
 import { setPageMeta } from '@/lib/pageMeta'
 import { subscribeNewsletter } from '@/services/newsletter'
 
@@ -26,9 +26,33 @@ const skillImages: Record<string, string> = {
 }
 
 const whyIcons = {
-  storefront: <IconStorefront className="size-6" />,
-  map: <IconMap className="size-6" />,
-  star: <IconStar className="size-6" />,
+  storefront: (
+    <img
+      src="https://upload.wikimedia.org/wikipedia/fr/a/a4/Google-My-Business_logo.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+      alt="Google Business Profile"
+      className="size-9 object-contain"
+      loading="lazy"
+      decoding="async"
+    />
+  ),
+  map: (
+    <img
+      src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/1280px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+      alt="Google Maps"
+      className="size-9 object-contain"
+      loading="lazy"
+      decoding="async"
+    />
+  ),
+  star: (
+    <img
+      src="https://embedsocial.com/wp-content/uploads/2023/08/google-5-star-rating.jpg"
+      alt="Avis Google 5 étoiles"
+      className="size-10 rounded-lg object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  ),
 } as const
 
 function TrustStars() {
@@ -67,6 +91,10 @@ export function Home() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 size-full object-cover opacity-30 select-none"
               decoding="async"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-ink-900/20"
             />
             <div
               aria-hidden="true"

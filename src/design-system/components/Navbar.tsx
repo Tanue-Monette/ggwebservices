@@ -5,7 +5,10 @@ import { site } from '@/config/site'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { cx } from '@/design-system/cx'
 
-const links = [{ to: '/services', label: 'Services et tarifs' }] as const
+const links = [
+  { to: '/', label: 'Accueil' },
+  { to: '/services', label: 'Services et tarifs' },
+] as const
 
 type Props = {
   className?: string
@@ -77,7 +80,7 @@ export function Navbar({ className }: Props) {
         <ul className="hidden items-center gap-2 md:flex">
           {links.map((link) => (
             <li key={link.to}>
-              <NavLink to={link.to} className={linkClass}>
+              <NavLink to={link.to} end={link.to === '/'} className={linkClass}>
                 {link.label}
               </NavLink>
             </li>
@@ -145,7 +148,7 @@ export function Navbar({ className }: Props) {
         <ul className="flex flex-1 flex-col gap-2 px-4 py-6">
           {links.map((link) => (
             <li key={link.to}>
-              <NavLink to={link.to} className={linkClass} onClick={closeMenu}>
+              <NavLink to={link.to} end={link.to === '/'} className={linkClass} onClick={closeMenu}>
                 {link.label}
               </NavLink>
             </li>
