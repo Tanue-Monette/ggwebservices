@@ -396,6 +396,32 @@ export function Home() {
         </div>
       </Section>
 
+      {site.stats.length > 0 ? (
+        <section className="border-y border-mist-200 bg-mist-100" aria-label="Notre impact en chiffres">
+          <Reveal className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-14 md:px-6 lg:px-16">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
+                Résultats prouvés
+              </p>
+              <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+                Notre impact en chiffres
+              </h2>
+            </div>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {site.stats.map((stat) => (
+                <li
+                  key={stat.label}
+                  className="flex flex-col justify-between gap-2 rounded-card border border-mist-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-700 hover:shadow-md"
+                >
+                  <AnimatedStatValue value={stat.value} />
+                  <span className="text-sm font-medium text-ink-600">{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+      ) : null}
+
       <Section id="pourquoi-nous" background="white" decor="calm" animate={false}>
         <Reveal className="flex max-w-2xl flex-col gap-4">
           <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
@@ -440,33 +466,9 @@ export function Home() {
         </Reveal>
       </Section>
 
-      {site.stats.length > 0 || site.skills.length > 0 ? (
+      {site.skills.length > 0 ? (
         <section className="border-y border-mist-200 bg-mist-100" aria-label={homeCopy.skillsTitle}>
           <Reveal className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 md:px-6 lg:px-16">
-            {site.stats.length > 0 ? (
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-1.5">
-                  <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
-                    Résultats prouvés
-                  </p>
-                  <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
-                    Notre impact en chiffres
-                  </h2>
-                </div>
-                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {site.stats.map((stat) => (
-                    <li
-                      key={stat.label}
-                      className="flex flex-col justify-between gap-2 rounded-card border border-mist-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-700 hover:shadow-md"
-                    >
-                      <AnimatedStatValue value={stat.value} />
-                      <span className="text-sm font-medium text-ink-600">{stat.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
             {site.skills.length > 0 ? (
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-1.5">
