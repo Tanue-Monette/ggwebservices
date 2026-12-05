@@ -12,6 +12,19 @@ import { IconArrowForward, IconForum, IconMap, IconStar, IconStorefront } from '
 import { setPageMeta } from '@/lib/pageMeta'
 import { subscribeNewsletter } from '@/services/newsletter'
 
+const HERO_BACKGROUND_IMAGE =
+  'https://png.pngtree.com/thumb_back/fw800/background/20260712/pngtree-modern-office-workspace-with-data-analysis-screens-image_22029353.webp'
+
+const skillImages: Record<string, string> = {
+  SEO: 'https://cdn-icons-png.flaticon.com/512/10145/10145789.png',
+  'Meta Pro':
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Meta_Platforms_Inc._logo_%28cropped%29.svg/3840px-Meta_Platforms_Inc._logo_%28cropped%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
+  CSS3:
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/1280px-CSS3_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
+  HTML5:
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1280px-HTML5_logo_and_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
+}
+
 const whyIcons = {
   storefront: <IconStorefront className="size-6" />,
   map: <IconMap className="size-6" />,
@@ -48,6 +61,13 @@ export function Home() {
         decor="rich"
         decoration={
           <>
+            <img
+              src={HERO_BACKGROUND_IMAGE}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 size-full object-cover opacity-30 select-none"
+              decoding="async"
+            />
             <div
               aria-hidden="true"
               className="decor pointer-events-none absolute inset-0 select-none opacity-30"
@@ -192,7 +212,7 @@ export function Home() {
 
       {site.stats.length > 0 || site.skills.length > 0 ? (
         <section className="border-y border-mist-200 bg-mist-100" aria-label={homeCopy.skillsTitle}>
-          <Reveal className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 md:px-6 lg:px-16">
+          <Reveal className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 md:px-6 lg:px-16">
             {site.stats.length > 0 ? (
               <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {site.stats.map((stat) => (
@@ -210,30 +230,51 @@ export function Home() {
             ) : null}
 
             {site.skills.length > 0 ? (
-              <div className="flex flex-col gap-4">
-                <p className="text-sm font-medium text-ink-600">{homeCopy.skillsTitle}</p>
-                <Reveal stagger className="flex flex-wrap gap-3">
-                  {site.skills.map((skill) => (
-                    <div
-                      key={skill.label}
-                      className="inline-flex items-center gap-3 rounded-card border border-mist-200 bg-white px-4 py-2.5"
-                    >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-50 text-brand-700">
-                        <IconStar className="size-4" />
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-sm font-medium text-ink-900">
-                          {skill.label}
-                          {skill.verified ? (
-                            <span className="ml-2 text-xs font-semibold text-brand-800">
-                              Certification
-                            </span>
-                          ) : null}
-                        </span>
-                        <span className="text-xs font-medium text-ink-600">{skill.note}</span>
-                      </span>
-                    </div>
-                  ))}
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
+                    Savoir-faire
+                  </p>
+                  <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+                    {homeCopy.skillsTitle}
+                  </h2>
+                </div>
+
+                <Reveal stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {site.skills.map((skill) => {
+                    const imageSrc = skillImages[skill.label]
+                    return (
+                      <article
+                        key={skill.label}
+                        className="group flex items-center gap-4 rounded-card border border-mist-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-700 hover:shadow-md"
+                      >
+                        <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-mist-200 bg-mist-50 p-2.5">
+                          {imageSrc ? (
+                            <img
+                              src={imageSrc}
+                              alt={skill.label}
+                              className="size-full object-contain"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : (
+                            <IconStar className="size-6 text-brand-700" />
+                          )}
+                        </div>
+                        <div className="flex min-w-0 flex-col gap-0.5">
+                          <h3 className="text-base font-bold text-ink-900">
+                            {skill.label}
+                            {skill.verified ? (
+                              <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800">
+                                Certification
+                              </span>
+                            ) : null}
+                          </h3>
+                          <p className="text-sm text-ink-600">{skill.note}</p>
+                        </div>
+                      </article>
+                    )
+                  })}
                 </Reveal>
               </div>
             ) : null}

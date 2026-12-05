@@ -5,10 +5,7 @@ import { site } from '@/config/site'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { cx } from '@/design-system/cx'
 
-const links = [
-  { to: '/services', label: 'Services et tarifs' },
-  { to: '/contact', label: 'Contact' },
-] as const
+const links = [{ to: '/services', label: 'Services et tarifs' }] as const
 
 type Props = {
   className?: string
