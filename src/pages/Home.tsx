@@ -202,7 +202,7 @@ export function Home() {
               {homeCopy.title}
             </h1>
 
-            <p className="max-w-[58ch] text-pretty text-lg leading-relaxed text-ink-600">
+            <p className="max-w-[58ch] text-pretty text-lg leading-relaxed font-medium text-black">
               {homeCopy.lead}
             </p>
 
@@ -233,7 +233,7 @@ export function Home() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-sm text-ink-600">
+            <div className="flex flex-wrap items-center gap-3 pt-1 text-sm font-medium text-black">
               <TrustStars />
               <span className="font-semibold text-ink-900">{homeCopy.trustPrimary}</span>
               <span className="inline-block size-1.5 rounded-full bg-mist-300" aria-hidden="true" />
