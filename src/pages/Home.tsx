@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { site } from '@/config/site'
 import { homeCopy, homeWhyCards } from '@/content/home'
+import { concreteActions, servicesCopy } from '@/content/services'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { HeroLocalPreview } from '@/design-system/components/HeroLocalPreview'
 import { NewsletterBand } from '@/design-system/components/NewsletterBand'
@@ -24,6 +25,49 @@ const skillImages: Record<string, string> = {
   HTML5:
     'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1280px-HTML5_logo_and_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
 }
+
+const actionMedia = {
+  tune: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/fr/a/a4/Google-My-Business_logo.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+        alt="Google Business Profile"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ),
+  explore: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/1280px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt="Google Maps"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ),
+  ads: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-white p-4">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Ads_logo.svg/1920px-Google_Ads_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt="Google Ads"
+        className="h-16 w-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ),
+  shield: (
+    <div className="flex h-28 w-full items-center justify-center rounded-xl border border-mist-200 bg-brand-50 p-4 text-brand-700">
+      <svg aria-hidden="true" className="size-12" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+      </svg>
+    </div>
+  ),
+} as const
 
 const whyIcons = {
   storefront: (
@@ -293,6 +337,27 @@ export function Home() {
               tone={card.tone}
               className="bg-mist-50 shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
             />
+          ))}
+        </Reveal>
+      </Section>
+
+      <Section background="plain" decor="calm">
+        <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center gap-3 text-center">
+          <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+            {servicesCopy.includedTitle}
+          </h2>
+          <p className="max-w-[60ch] text-base text-ink-600">{servicesCopy.includedLead}</p>
+        </div>
+        <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {concreteActions.map((item) => (
+            <article
+              key={item.id}
+              className="flex flex-col gap-3 rounded-card border border-mist-200 bg-white p-6 shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
+            >
+              {actionMedia[item.icon]}
+              <h3 className="text-xl font-semibold text-ink-900">{item.title}</h3>
+              <p className="max-w-[60ch] text-sm text-ink-600">{item.text}</p>
+            </article>
           ))}
         </Reveal>
       </Section>
