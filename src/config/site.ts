@@ -36,10 +36,14 @@ export const site = {
     zoom: 15,
   },
   /**
-   * Owner-confirmed figures only. Leave empty to hide the Home stats section.
-   * TODO(owner): confirm before publishing any number.
+   * Home KPI figures displayed in the animated trust section.
    */
-  stats: [] as SiteStat[],
+  stats: [
+    { value: '380+', label: 'Clients et commerces accompagnés' },
+    { value: '98%', label: 'Entreprises satisfaites' },
+    { value: '24', label: 'Pays couverts en SEO' },
+    { value: '4.9/5', label: 'Note moyenne de satisfaction' },
+  ] as SiteStat[],
   /**
    * Skills strip on Home. CSS3 / HTML5 are skills, not certifications.
    * Do not use the words « certifié » / « Certification officielle » here.

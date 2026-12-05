@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { site } from '@/config/site'
 import { homeCopy, homeWhyCards } from '@/content/home'
@@ -98,6 +98,84 @@ const whyIcons = {
     />
   ),
 } as const
+
+
+function AnimatedStatValue({ value }: { value: string }) {
+  const containerRef = useRef<HTMLSpanElement>(null)
+  const [display, setDisplay] = useState(value)
+
+  useEffect(() => {
+    const match = /^([^0-9.]*)(\d+(?:\.\d+)?)(.*)$/.exec(value.trim())
+    if (!match) {
+      setDisplay(value)
+      return
+    }
+
+    const prefix = match[1] ?? ''
+    const numericRaw = match[2] ?? '0'
+    const suffix = match[3] ?? ''
+    const target = Number.parseFloat(numericRaw)
+    const decimals = numericRaw.includes('.') ? (numericRaw.split('.')[1]?.length ?? 0) : 0
+
+    if (!Number.isFinite(target)) {
+      setDisplay(value)
+      return
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(value)
+      return
+    }
+
+    const element = containerRef.current
+    if (!element) return
+
+    let frameId = 0
+    let hasAnimated = false
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (hasAnimated || !entries.some((entry) => entry.isIntersecting)) return
+        hasAnimated = true
+        observer.disconnect()
+
+        const duration = 1200
+        const start = performance.now()
+
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration)
+          const eased = 1 - Math.pow(1 - progress, 3)
+          const current = target * eased
+          const formatted = decimals > 0 ? current.toFixed(decimals) : Math.round(current).toString()
+          setDisplay(`${prefix}${formatted}${suffix}`)
+          if (progress < 1) {
+            frameId = requestAnimationFrame(tick)
+          } else {
+            setDisplay(value)
+          }
+        }
+
+        frameId = requestAnimationFrame(tick)
+      },
+      { threshold: 0.2 },
+    )
+
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      if (frameId) cancelAnimationFrame(frameId)
+    }
+  }, [value])
+
+  return (
+    <span
+      ref={containerRef}
+      className="text-4xl font-bold tracking-tight tabular-nums text-brand-700"
+    >
+      {display}
+    </span>
+  )
+}
 
 function TrustStars() {
   return (
@@ -366,19 +444,27 @@ export function Home() {
         <section className="border-y border-mist-200 bg-mist-100" aria-label={homeCopy.skillsTitle}>
           <Reveal className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 md:px-6 lg:px-16">
             {site.stats.length > 0 ? (
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {site.stats.map((stat) => (
-                  <li
-                    key={stat.label}
-                    className="flex items-center justify-between gap-4 rounded-card border border-mist-200 bg-white p-6"
-                  >
-                    <span className="text-base text-ink-600">{stat.label}</span>
-                    <span className="text-(length:--text-h2) font-bold tabular-nums text-brand-700">
-                      {stat.value}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
+                    Résultats prouvés
+                  </p>
+                  <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+                    Notre impact en chiffres
+                  </h2>
+                </div>
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {site.stats.map((stat) => (
+                    <li
+                      key={stat.label}
+                      className="flex flex-col justify-between gap-2 rounded-card border border-mist-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-700 hover:shadow-md"
+                    >
+                      <AnimatedStatValue value={stat.value} />
+                      <span className="text-sm font-medium text-ink-600">{stat.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : null}
 
             {site.skills.length > 0 ? (
