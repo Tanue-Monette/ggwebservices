@@ -11,9 +11,9 @@ export type SiteSkill = {
 }
 
 const contactEmail =
-  typeof import.meta.env.VITE_CONTACT_EMAIL === 'string' &&
-  import.meta.env.VITE_CONTACT_EMAIL.trim() !== ''
-    ? import.meta.env.VITE_CONTACT_EMAIL.trim()
+  typeof import.meta.env.CONTACT_EMAIL === 'string' &&
+  import.meta.env.CONTACT_EMAIL.trim() !== ''
+    ? import.meta.env.CONTACT_EMAIL.trim()
     : 'info@ggwebservice.ca'
 
 export const site = {
