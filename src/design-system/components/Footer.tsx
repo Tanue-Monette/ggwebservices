@@ -59,6 +59,28 @@ export function Footer({ className }: Props) {
           </Link>
         </div>
       </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-mist-300 sm:flex-row md:px-6 lg:px-16">
+          <p>
+            &copy; {new Date().getFullYear()} {site.name}. Tous droits réservés.
+          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              to="/services"
+              className="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Services et tarifs
+            </Link>
+            <Link
+              to="/politique-de-confidentialite"
+              className="hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Politique de confidentialité
+            </Link>
+          </div>
+        </div>
+      </div>
     </footer>
   )
 }
