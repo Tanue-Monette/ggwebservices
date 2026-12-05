@@ -197,20 +197,79 @@ export function Home() {
             </div>
           </Reveal>
 
-          <Reveal delay={140} variant="scale" className="relative flex justify-center lg:col-span-6">
-            <HeroLocalPreview
-              badge={homeCopy.previewBadge}
-              pinLabel={homeCopy.previewPinLabel}
-              businessName={homeCopy.previewBusinessName}
-              businessMeta={homeCopy.previewBusinessMeta}
-              openLabel={homeCopy.previewOpenLabel}
-              rating={homeCopy.previewRating}
-              reviewCountLabel={homeCopy.previewReviewCountLabel}
-              metricPrefix={homeCopy.previewMetricPrefix}
-              metricHighlight={homeCopy.previewMetricHighlight}
-              metricAccent={homeCopy.previewMetricAccent}
-              className="motion-safe:animate-[float_8s_ease-in-out_infinite]"
-            />
+          <Reveal
+            delay={140}
+            variant="scale"
+            className="relative flex flex-col items-center justify-center lg:col-span-6"
+          >
+            <div className="relative flex w-full max-w-lg items-center justify-center">
+              {/* Floating Google Service Badges around HeroLocalPreview */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-4 left-0 z-20 hidden items-center gap-2 rounded-2xl border border-mist-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:flex"
+              >
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/fr/a/a4/Google-My-Business_logo.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+                  alt=""
+                  className="size-7 object-contain"
+                  decoding="async"
+                />
+                <span className="text-xs font-semibold text-ink-900">Google Business</span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-10 -right-2 z-20 hidden items-center gap-2 rounded-2xl border border-mist-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:flex"
+              >
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/1280px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                  alt=""
+                  className="size-7 object-contain"
+                  decoding="async"
+                />
+                <span className="text-xs font-semibold text-ink-900">Google Maps</span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-12 -left-2 z-20 hidden items-center gap-2 rounded-2xl border border-mist-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:flex"
+              >
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Ads_logo.svg/1920px-Google_Ads_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                  alt=""
+                  className="size-7 object-contain"
+                  decoding="async"
+                />
+                <span className="text-xs font-semibold text-ink-900">Google Ads</span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-4 right-2 z-20 hidden items-center gap-2 rounded-2xl border border-mist-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:flex"
+              >
+                <img
+                  src="https://embedsocial.com/wp-content/uploads/2023/08/google-5-star-rating.jpg"
+                  alt=""
+                  className="h-7 w-11 rounded object-cover"
+                  decoding="async"
+                />
+                <span className="text-xs font-semibold text-ink-900">Avis Google</span>
+              </div>
+
+              <HeroLocalPreview
+                badge={homeCopy.previewBadge}
+                pinLabel={homeCopy.previewPinLabel}
+                businessName={homeCopy.previewBusinessName}
+                businessMeta={homeCopy.previewBusinessMeta}
+                openLabel={homeCopy.previewOpenLabel}
+                rating={homeCopy.previewRating}
+                reviewCountLabel={homeCopy.previewReviewCountLabel}
+                metricPrefix={homeCopy.previewMetricPrefix}
+                metricHighlight={homeCopy.previewMetricHighlight}
+                metricAccent={homeCopy.previewMetricAccent}
+                className="motion-safe:animate-[float_8s_ease-in-out_infinite]"
+              />
+            </div>
           </Reveal>
         </div>
       </Section>
