@@ -5,10 +5,8 @@ import { site } from '@/config/site'
 import {
   concreteActions,
   servicesCopy,
-  servicesFaq,
   serviceSteps,
 } from '@/content/services'
-import { Accordion } from '@/design-system/components/Accordion'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { PricingCard } from '@/design-system/components/PricingCard'
 import { Reveal } from '@/design-system/components/Reveal'
@@ -217,23 +215,6 @@ export function Services() {
           ))}
         </Reveal>
       </Section>
-
-      {/* FAQ */}
-      <section className="border-t border-mist-200 bg-mist-50">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12 lg:gap-12 lg:px-16">
-          <div className="lg:col-span-4">
-            <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
-              {servicesCopy.faqTitle}
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
-            <Accordion
-              items={servicesFaq}
-              className="rounded-card border border-mist-200 bg-white px-6"
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Bottom CTA */}
       <section className="bg-brand-900 text-white">

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { site } from '@/config/site'
 import { homeCopy, homeWhyCards } from '@/content/home'
-import { concreteActions, servicesCopy } from '@/content/services'
+import { concreteActions, servicesCopy, servicesFaq } from '@/content/services'
+import { Accordion } from '@/design-system/components/Accordion'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { HeroLocalPreview } from '@/design-system/components/HeroLocalPreview'
 import { Reveal } from '@/design-system/components/Reveal'
@@ -520,37 +521,57 @@ export function Home() {
         </section>
       ) : null}
 
-      <section className="bg-brand-900 text-white">
-        <Reveal className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-16 text-center md:px-6 md:py-24 lg:px-16">
-          <div className="max-w-[60ch]">
-            <h2 className="text-(length:--text-h2) font-bold leading-tight">
-              {servicesCopy.ctaTitle}
+      {/* FAQ */}
+      <section className="border-b border-mist-200 bg-mist-50">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12 lg:gap-12 lg:px-16">
+          <div className="lg:col-span-4">
+            <h2 className="text-(length:--text-h2) font-bold leading-tight text-ink-900">
+              {servicesCopy.faqTitle}
             </h2>
-            <p className="mt-2 text-brand-100">{servicesCopy.ctaLead}</p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/services"
-              className={buttonClassName({
-                variant: 'accent',
-                size: 'lg',
-                className: 'shrink-0',
-              })}
-            >
-              {servicesCopy.ctaPrimaryLabel}
-            </Link>
-            <a
-              href={`mailto:${site.contact.email}`}
-              className={buttonClassName({
-                variant: 'secondary',
-                size: 'lg',
-                className: 'shrink-0 focus-visible:outline-white',
-              })}
-            >
-              {servicesCopy.ctaSecondaryLabel}
-            </a>
+          <div className="lg:col-span-8">
+            <Accordion
+              items={servicesFaq}
+              className="rounded-card border border-mist-200 bg-white px-6"
+            />
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      {/* Rounded CTA Banner */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-16">
+          <Reveal className="flex flex-col items-center gap-6 rounded-panel bg-brand-900 px-6 py-14 text-center text-white shadow-lg md:px-12 md:py-20">
+            <div className="max-w-[60ch]">
+              <h2 className="text-(length:--text-h2) font-bold leading-tight">
+                {servicesCopy.ctaTitle}
+              </h2>
+              <p className="mt-2 text-brand-100">{servicesCopy.ctaLead}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/services"
+                className={buttonClassName({
+                  variant: 'accent',
+                  size: 'lg',
+                  className: 'shrink-0',
+                })}
+              >
+                {servicesCopy.ctaPrimaryLabel}
+              </Link>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className={buttonClassName({
+                  variant: 'secondary',
+                  size: 'lg',
+                  className: 'shrink-0 focus-visible:outline-white',
+                })}
+              >
+                {servicesCopy.ctaSecondaryLabel}
+              </a>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </>
   )

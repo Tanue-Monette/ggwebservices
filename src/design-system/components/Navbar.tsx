@@ -7,7 +7,8 @@ import { cx } from '@/design-system/cx'
 
 const links = [
   { to: '/', label: 'Accueil' },
-  { to: '/services', label: 'Services et tarifs' },
+  { to: '/services', label: 'Services' },
+  { to: '/contact', label: 'Contact' },
 ] as const
 
 type Props = {
@@ -86,8 +87,8 @@ export function Navbar({ className }: Props) {
             </li>
           ))}
           <li>
-            <Link to="/contact" className={buttonClassName({ variant: 'primary', size: 'md' })}>
-              Nous contacter
+            <Link to="/services" className={buttonClassName({ variant: 'primary', size: 'md' })}>
+              Voir nos licences
             </Link>
           </li>
         </ul>
@@ -155,11 +156,11 @@ export function Navbar({ className }: Props) {
           ))}
           <li className="pt-4">
             <Link
-              to="/contact"
+              to="/services"
               className={buttonClassName({ variant: 'primary', size: 'lg', className: 'w-full' })}
               onClick={closeMenu}
             >
-              Nous contacter
+              Voir nos licences
             </Link>
           </li>
         </ul>
