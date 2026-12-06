@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { plans } from '@/config/pricing'
 import { site } from '@/config/site'
@@ -13,6 +13,46 @@ import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { Blob } from '@/design-system/decor'
 import { setPageMeta } from '@/lib/pageMeta'
+
+const heroPillIcons: Record<string, ReactNode> = {
+  'Google Business Profile': (
+    <img
+      src="https://upload.wikimedia.org/wikipedia/fr/a/a4/Google-My-Business_logo.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+      alt=""
+      aria-hidden="true"
+      className="size-5 shrink-0 object-contain"
+      decoding="async"
+    />
+  ),
+  'Google Maps': (
+    <img
+      src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Google_Maps_icon_%282015-2020%29.svg/1280px-Google_Maps_icon_%282015-2020%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+      alt=""
+      aria-hidden="true"
+      className="size-5 shrink-0 object-contain"
+      decoding="async"
+    />
+  ),
+  'Google Ads': (
+    <img
+      src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Ads_logo.svg/1920px-Google_Ads_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+      alt=""
+      aria-hidden="true"
+      className="size-5 shrink-0 object-contain"
+      decoding="async"
+    />
+  ),
+  'Fiche Google sécurisée': (
+    <svg
+      aria-hidden="true"
+      className="size-5 shrink-0 text-brand-700"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+    </svg>
+  ),
+}
 
 const actionMedia = {
   tune: (
@@ -95,7 +135,9 @@ export function Services() {
                 key={pill}
                 className="inline-flex items-center gap-2 rounded-full border border-mist-200 bg-white px-4 py-1.5 text-sm font-medium text-ink-900 shadow-sm"
               >
-                <span className="size-2 rounded-full bg-brand-700" aria-hidden="true" />
+                {heroPillIcons[pill] ?? (
+                  <span className="size-2 rounded-full bg-brand-700" aria-hidden="true" />
+                )}
                 {pill}
               </span>
             ))}
