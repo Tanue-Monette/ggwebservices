@@ -10,19 +10,22 @@ export type SiteSkill = {
   verified: boolean
 }
 
-const contactEmail =
-  typeof import.meta.env.CONTACT_EMAIL === 'string' &&
-  import.meta.env.CONTACT_EMAIL.trim() !== ''
-    ? import.meta.env.CONTACT_EMAIL.trim()
-    : 'info@ggwebservice.ca'
+function readEnvString(key: string, fallback: string): string {
+  const value = import.meta.env[key]
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : fallback
+}
+
+const contactEmail = readEnvString('CONTACT_EMAIL', 'info@ggwebservice.ca')
+const contactPhone = readEnvString('CONTACT_PHONE', '5067035797')
+const contactAddress = readEnvString('CONTACT_ADDRESS', '425 Avenue viger')
 
 export const site = {
   name: 'ggwebservice',
   tagline: 'Un service taillé à la mesure de votre business',
   contact: {
     email: contactEmail,
-    phone: '[VOTRE TÉLÉPHONE]',
-    address: '[VOTRE ADRESSE]',
+    phone: contactPhone,
+    address: contactAddress,
     // TODO(owner): confirm opening hours
     hours: '[VOS HORAIRES]',
   },
