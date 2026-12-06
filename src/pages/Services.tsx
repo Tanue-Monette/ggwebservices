@@ -111,29 +111,29 @@ export function Services() {
     <>
       {/* Hero */}
       <Section
-        background="hero"
+        background="brand"
         decor="rich"
         decoration={
           <Blob
             tone="brand"
-            className="hidden size-72 opacity-70 blur-none md:block -top-20 -right-12"
+            className="hidden size-80 opacity-25 blur-2xl md:block -top-20 -right-12"
           />
         }
       >
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
-          <p className="text-xs font-bold tracking-widest text-brand-700 uppercase">
+          <p className="rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-bold tracking-widest text-brand-100 uppercase">
             {servicesCopy.eyebrow}
           </p>
-          <h1 className="text-(length:--text-h1) font-bold leading-tight text-balance text-ink-900">
+          <h1 className="text-(length:--text-h1) font-bold leading-tight text-balance text-white">
             {servicesCopy.titlePrefix}
-            <span className="text-brand-700">{servicesCopy.titleHighlight}</span>
+            <span className="text-gold-300">{servicesCopy.titleHighlight}</span>
             {servicesCopy.titleSuffix}
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {servicesCopy.heroPills.map((pill) => (
               <span
                 key={pill}
-                className="inline-flex items-center gap-2 rounded-full border border-mist-200 bg-white px-4 py-1.5 text-sm font-medium text-ink-900 shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-medium text-ink-900 shadow-md"
               >
                 {heroPillIcons[pill] ?? (
                   <span className="size-2 rounded-full bg-brand-700" aria-hidden="true" />
@@ -142,12 +142,12 @@ export function Services() {
               </span>
             ))}
           </div>
-          <p className="max-w-[60ch] text-pretty text-base text-ink-600">{servicesCopy.lead}</p>
+          <p className="max-w-[60ch] text-pretty text-base text-brand-100">{servicesCopy.lead}</p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
               href="#licences"
               className={buttonClassName({
-                variant: 'primary',
+                variant: 'accent',
                 size: 'lg',
               })}
             >
@@ -158,6 +158,7 @@ export function Services() {
               className={buttonClassName({
                 variant: 'secondary',
                 size: 'lg',
+                className: 'focus-visible:outline-white',
               })}
             >
               {servicesCopy.heroSecondaryCta}
