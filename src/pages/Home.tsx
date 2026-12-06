@@ -5,13 +5,11 @@ import { homeCopy, homeWhyCards } from '@/content/home'
 import { concreteActions, servicesCopy } from '@/content/services'
 import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { HeroLocalPreview } from '@/design-system/components/HeroLocalPreview'
-import { NewsletterBand } from '@/design-system/components/NewsletterBand'
 import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
 import { ServiceCard } from '@/design-system/components/ServiceCard'
 import { IconArrowForward, IconForum, IconStar } from '@/design-system/icons'
 import { setPageMeta } from '@/lib/pageMeta'
-import { subscribeNewsletter } from '@/services/newsletter'
 
 const HERO_BACKGROUND_IMAGE =
   'https://png.pngtree.com/thumb_back/fw800/background/20260712/pngtree-modern-office-workspace-with-data-analysis-screens-image_22029353.webp'
@@ -522,14 +520,38 @@ export function Home() {
         </section>
       ) : null}
 
-      <NewsletterBand
-        title={homeCopy.newsletterTitle}
-        description={homeCopy.newsletterDescription}
-        submitLabel={homeCopy.newsletterSubmit}
-        successMessage={homeCopy.newsletterSuccess}
-        privacyNote={homeCopy.newsletterPrivacy}
-        onSubmit={(email) => subscribeNewsletter({ email })}
-      />
+      <section className="bg-brand-900 text-white">
+        <Reveal className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-16 text-center md:px-6 md:py-24 lg:px-16">
+          <div className="max-w-[60ch]">
+            <h2 className="text-(length:--text-h2) font-bold leading-tight">
+              {servicesCopy.ctaTitle}
+            </h2>
+            <p className="mt-2 text-brand-100">{servicesCopy.ctaLead}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/services"
+              className={buttonClassName({
+                variant: 'accent',
+                size: 'lg',
+                className: 'shrink-0',
+              })}
+            >
+              {servicesCopy.ctaPrimaryLabel}
+            </Link>
+            <a
+              href={`mailto:${site.contact.email}`}
+              className={buttonClassName({
+                variant: 'secondary',
+                size: 'lg',
+                className: 'shrink-0 focus-visible:outline-white',
+              })}
+            >
+              {servicesCopy.ctaSecondaryLabel}
+            </a>
+          </div>
+        </Reveal>
+      </section>
     </>
   )
 }
