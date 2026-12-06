@@ -216,38 +216,40 @@ export function Services() {
         </Reveal>
       </Section>
 
-      {/* Bottom CTA */}
-      <section className="bg-brand-900 text-white">
-        <Reveal className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-16 text-center md:px-6 md:py-24 lg:px-16">
-          <div className="max-w-[60ch]">
-            <h2 className="text-(length:--text-h2) font-bold leading-tight">
-              {servicesCopy.ctaTitle}
-            </h2>
-            <p className="mt-2 text-brand-100">{servicesCopy.ctaLead}</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#licences"
-              className={buttonClassName({
-                variant: 'accent',
-                size: 'lg',
-                className: 'shrink-0',
-              })}
-            >
-              {servicesCopy.ctaPrimaryLabel}
-            </a>
-            <a
-              href={`mailto:${site.contact.email}`}
-              className={buttonClassName({
-                variant: 'secondary',
-                size: 'lg',
-                className: 'shrink-0 focus-visible:outline-white',
-              })}
-            >
-              {servicesCopy.ctaSecondaryLabel}
-            </a>
-          </div>
-        </Reveal>
+      {/* Rounded CTA Banner */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-16">
+          <Reveal className="flex flex-col items-center gap-6 rounded-panel bg-brand-900 px-6 py-14 text-center text-white shadow-lg md:px-12 md:py-20">
+            <div className="max-w-[60ch]">
+              <h2 className="text-(length:--text-h2) font-bold leading-tight">
+                {servicesCopy.ctaTitle}
+              </h2>
+              <p className="mt-2 text-brand-100">{servicesCopy.ctaLead}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="#licences"
+                className={buttonClassName({
+                  variant: 'accent',
+                  size: 'lg',
+                  className: 'shrink-0',
+                })}
+              >
+                {servicesCopy.ctaPrimaryLabel}
+              </a>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className={buttonClassName({
+                  variant: 'secondary',
+                  size: 'lg',
+                  className: 'shrink-0 focus-visible:outline-white',
+                })}
+              >
+                {servicesCopy.ctaSecondaryLabel}
+              </a>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </>
   )
