@@ -1,9 +1,18 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { plans, type Plan } from '@/config/pricing'
 import { site } from '@/config/site'
 import { PayPalButtonContainer } from '@/design-system/components/PayPalButtonContainer'
 import { Reveal } from '@/design-system/components/Reveal'
+import {
+  capturePayPalOrder,
+  createPayPalOrder,
+  getPayPalClientConfig,
+  loadGooglePayScript,
+  loadPayPalSdk,
+  type PayPalBillingInfo,
+  type PayPalSdkInstance,
+} from '@/services/paypal'
 
 type PaymentMethod = 'card' | 'paypal' | 'google_pay' | 'apple_pay'
 
@@ -81,6 +90,9 @@ function resolveCheckoutPlan(matchedPlan: Plan | undefined) {
     const tva = FALLBACK_PLAN.priceHt * 0.2
     const ttc = FALLBACK_PLAN.priceHt + tva
     return {
+      planId: 'plan-4',
+      numericAmount: FALLBACK_PLAN.priceHt.toFixed(2),
+      currencyCode: 'CAD',
       name: FALLBACK_PLAN.name,
       headlinePrice: `${FALLBACK_PLAN.priceHt} ${FALLBACK_PLAN.currency}`,
       period: FALLBACK_PLAN.period,
@@ -101,6 +113,9 @@ function resolveCheckoutPlan(matchedPlan: Plan | undefined) {
   const ttc = hasNumericPrice ? numericPrice + tva : 0
 
   return {
+    planId: matchedPlan.id,
+    numericAmount: hasNumericPrice ? numericPrice.toFixed(2) : '0.00',
+    currencyCode: matchedPlan.currency === 'CAD' ? 'CAD' : 'CAD',
     name: matchedPlan.name,
     headlinePrice: hasNumericPrice ? `${numericPrice} ${currency}` : matchedPlan.price,
     period,
@@ -240,9 +255,20 @@ export function Checkout() {
     return resolveCheckoutPlan(matched)
   }, [requestedPlanId])
 
+  const paypalConfig = useMemo(() => getPayPalClientConfig(), [])
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card')
   const [isSuccessOpen, setIsSuccessOpen] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [paymentError, setPaymentError] = useState<string | null>(null)
+  const [completedOrder, setCompletedOrder] = useState<{
+    orderId: string
+    captureId: string | null
+  } | null>(null)
+  const [paypalSdk, setPaypalSdk] = useState<PayPalSdkInstance | null>(null)
+  const [cardFieldsReady, setCardFieldsReady] = useState(false)
   const [errors, setErrors] = useState<FormErrors>({})
+  const cardFieldsRef = useRef<ReturnType<PayPalSdkInstance['CardFields']> | null>(null)
+  const formRef = useRef<BillingFormState | null>(null)
   const [form, setForm] = useState<BillingFormState>({
     fullName: '',
     companyName: '',
@@ -259,6 +285,304 @@ export function Checkout() {
   useEffect(() => {
     document.title = `${site.name} – Paiement`
   }, [])
+
+  useEffect(() => {
+    formRef.current = form
+  }, [form])
+
+  useEffect(() => {
+    if (!paypalConfig.isConfigured) return
+    let active = true
+    loadPayPalSdk()
+      .then((sdk) => {
+        if (active) setPaypalSdk(sdk)
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setPaymentError(
+            err instanceof Error ? err.message : 'Impossible de charger PayPal.',
+          )
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [paypalConfig.isConfigured])
+
+  function getBillingPayload(): PayPalBillingInfo {
+    const current = formRef.current ?? form
+    return {
+      fullName: current.fullName.trim(),
+      companyName: current.companyName.trim(),
+      siret: current.siret.trim() || undefined,
+      email: current.email.trim(),
+      phone: current.phone.trim(),
+    }
+  }
+
+  function validateBillingOnly(): FormErrors {
+    const current = formRef.current ?? form
+    const nextErrors: FormErrors = {}
+    if (!current.fullName.trim()) {
+      nextErrors.fullName = 'Veuillez renseigner le nom et prénom du gérant.'
+    }
+    if (!current.companyName.trim()) {
+      nextErrors.companyName = "Veuillez renseigner le nom de l'établissement."
+    }
+    if (current.siret.trim()) {
+      const siretDigits = current.siret.replace(/\s+/g, '')
+      if (!/^\d{14}$/.test(siretDigits)) {
+        nextErrors.siret = 'Le numéro SIRET doit contenir exactement 14 chiffres.'
+      }
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) {
+      nextErrors.email = 'Veuillez saisir une adresse email valide.'
+    }
+    if (current.phone.replace(/\D/g, '').length < 8) {
+      nextErrors.phone = 'Veuillez saisir un numéro de téléphone valide.'
+    }
+    if (!current.termsAgree) {
+      nextErrors.termsAgree =
+        'Vous devez accepter les Conditions Générales de Vente et la Politique de confidentialité.'
+    }
+    return nextErrors
+  }
+
+  // Mount official PayPal Buttons when PayPal option is active
+  useEffect(() => {
+    if (!paypalSdk || paymentMethod !== 'paypal') return
+    const container = document.getElementById('paypal-button-container')
+    if (!container) return
+    container.innerHTML = ''
+
+    const buttons = paypalSdk.Buttons({
+      fundingSource: paypalSdk.FUNDING.PAYPAL,
+      style: { layout: 'vertical', shape: 'pill', label: 'pay', height: 48 },
+      createOrder: async () => {
+        setPaymentError(null)
+        const billingErrors = validateBillingOnly()
+        if (Object.keys(billingErrors).length > 0) {
+          setErrors(billingErrors)
+          throw new Error('Veuillez compléter les informations de facturation et accepter les CGV.')
+        }
+        const order = await createPayPalOrder(summary.planId, 'paypal', getBillingPayload())
+        return order.orderId
+      },
+      onApprove: async (data) => {
+        setIsProcessing(true)
+        setPaymentError(null)
+        try {
+          const captured = await capturePayPalOrder(
+            data.orderID,
+            summary.planId,
+            'paypal',
+            getBillingPayload(),
+          )
+          setCompletedOrder({ orderId: captured.orderId, captureId: captured.captureId })
+          setIsSuccessOpen(true)
+        } catch (err: unknown) {
+          setPaymentError(err instanceof Error ? err.message : 'Erreur lors de la capture PayPal.')
+        } finally {
+          setIsProcessing(false)
+        }
+      },
+      onCancel: () => {
+        setPaymentError('Paiement PayPal annulé.')
+      },
+      onError: (err) => {
+        setPaymentError(err instanceof Error ? err.message : 'Une erreur PayPal est survenue.')
+      },
+    })
+
+    if (buttons.isEligible()) {
+      void buttons.render('#paypal-button-container')
+    }
+
+    return () => {
+      void buttons.close?.()
+    }
+  }, [paypalSdk, paymentMethod, summary.planId])
+
+  // Mount PayPal hosted Card Fields when Card option is active & SDK is loaded
+  useEffect(() => {
+    if (!paypalSdk || paymentMethod !== 'card') {
+      setCardFieldsReady(false)
+      return
+    }
+    const numberEl = document.getElementById('paypal-card-number')
+    if (!numberEl) return
+
+    const cardFields = paypalSdk.CardFields({
+      createOrder: async () => {
+        setPaymentError(null)
+        const order = await createPayPalOrder(summary.planId, 'card', getBillingPayload())
+        return order.orderId
+      },
+      onApprove: async (data) => {
+        setIsProcessing(true)
+        setPaymentError(null)
+        try {
+          const captured = await capturePayPalOrder(
+            data.orderID,
+            summary.planId,
+            'card',
+            getBillingPayload(),
+          )
+          setCompletedOrder({ orderId: captured.orderId, captureId: captured.captureId })
+          setIsSuccessOpen(true)
+        } catch (err: unknown) {
+          setPaymentError(err instanceof Error ? err.message : 'Paiement par carte refusé.')
+        } finally {
+          setIsProcessing(false)
+        }
+      },
+      onError: (err) => {
+        setIsProcessing(false)
+        setPaymentError(err instanceof Error ? err.message : 'Erreur lors du paiement par carte.')
+      },
+    })
+
+    if (!cardFields.isEligible()) {
+      setCardFieldsReady(false)
+      return
+    }
+
+    cardFieldsRef.current = cardFields
+    Promise.all([
+      cardFields.NameField().render('#paypal-card-name'),
+      cardFields.NumberField().render('#paypal-card-number'),
+      cardFields.ExpiryField().render('#paypal-card-expiry'),
+      cardFields.CVVField().render('#paypal-card-cvv'),
+    ])
+      .then(() => setCardFieldsReady(true))
+      .catch(() => setCardFieldsReady(false))
+  }, [paypalSdk, paymentMethod, summary.planId])
+
+  async function handleGooglePayClick() {
+    if (!paypalSdk?.Googlepay) {
+      setPaymentError('Google Pay n’est pas encore disponible pour cette configuration.')
+      return
+    }
+    setIsProcessing(true)
+    setPaymentError(null)
+    try {
+      await loadGooglePayScript()
+      const googlepay = paypalSdk.Googlepay()
+      const gpConfig = await googlepay.config()
+      if (!gpConfig.isEligible) {
+        throw new Error('Google Pay n’est pas éligible sur ce navigateur.')
+      }
+      const paymentsClient = new window.google!.payments!.api!.PaymentsClient({
+        environment: paypalConfig.sandbox ? 'TEST' : 'PRODUCTION',
+      })
+      const ready = await paymentsClient.isReadyToPay({
+        apiVersion: gpConfig.apiVersion,
+        apiVersionMinor: gpConfig.apiVersionMinor,
+        allowedPaymentMethods: gpConfig.allowedPaymentMethods,
+      })
+      if (!ready.result) {
+        throw new Error('Google Pay n’est pas configuré sur cet appareil.')
+      }
+      const paymentData = await paymentsClient.loadPaymentData({
+        apiVersion: gpConfig.apiVersion,
+        apiVersionMinor: gpConfig.apiVersionMinor,
+        allowedPaymentMethods: gpConfig.allowedPaymentMethods,
+        merchantInfo: gpConfig.merchantInfo,
+        transactionInfo: {
+          countryCode: paypalConfig.region,
+          currencyCode: summary.currencyCode,
+          totalPriceStatus: 'FINAL',
+          totalPrice: summary.numericAmount,
+        },
+      })
+      const order = await createPayPalOrder(summary.planId, 'google_pay', getBillingPayload())
+      const confirm = await googlepay.confirmOrder({
+        orderId: order.orderId,
+        paymentMethodData: paymentData.paymentMethodData,
+      })
+      if (confirm.status !== 'APPROVED') {
+        throw new Error(`Paiement Google Pay non approuvé (${confirm.status}).`)
+      }
+      const captured = await capturePayPalOrder(
+        order.orderId,
+        summary.planId,
+        'google_pay',
+        getBillingPayload(),
+      )
+      setCompletedOrder({ orderId: captured.orderId, captureId: captured.captureId })
+      setIsSuccessOpen(true)
+    } catch (err: unknown) {
+      setPaymentError(err instanceof Error ? err.message : 'Erreur Google Pay.')
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  async function handleApplePayClick() {
+    if (!window.ApplePaySession || !window.ApplePaySession.canMakePayments()) {
+      setPaymentError('Apple Pay est disponible uniquement sur Safari avec un appareil Apple compatible.')
+      return
+    }
+    if (!paypalSdk?.Applepay) {
+      setPaymentError('Apple Pay n’est pas encore disponible pour cette configuration.')
+      return
+    }
+    setPaymentError(null)
+    try {
+      const applepay = paypalSdk.Applepay()
+      const apConfig = await applepay.config()
+      if (!apConfig.isEligible) {
+        throw new Error('Apple Pay n’est pas éligible pour ce compte.')
+      }
+      const session = new window.ApplePaySession(4, {
+        countryCode: apConfig.countryCode || paypalConfig.region,
+        currencyCode: summary.currencyCode,
+        merchantCapabilities: apConfig.merchantCapabilities,
+        supportedNetworks: apConfig.supportedNetworks,
+        total: {
+          label: `${site.name} - ${summary.name}`,
+          type: 'final',
+          amount: summary.numericAmount,
+        },
+      })
+      session.onvalidatemerchant = (event) => {
+        applepay
+          .validateMerchant({ validationUrl: event.validationURL })
+          .then((res) => session.completeMerchantValidation(res.merchantSession))
+          .catch(() => setPaymentError('Validation marchand Apple Pay impossible.'))
+      }
+      session.onpaymentauthorized = async (event) => {
+        setIsProcessing(true)
+        try {
+          const order = await createPayPalOrder(summary.planId, 'apple_pay', getBillingPayload())
+          await applepay.confirmOrder({
+            orderId: order.orderId,
+            token: event.payment.token,
+          })
+          const captured = await capturePayPalOrder(
+            order.orderId,
+            summary.planId,
+            'apple_pay',
+            getBillingPayload(),
+          )
+          session.completePayment(window.ApplePaySession!.STATUS_SUCCESS)
+          setCompletedOrder({ orderId: captured.orderId, captureId: captured.captureId })
+          setIsSuccessOpen(true)
+        } catch (err: unknown) {
+          session.completePayment(window.ApplePaySession!.STATUS_FAILURE)
+          setPaymentError(err instanceof Error ? err.message : 'Paiement Apple Pay refusé.')
+        } finally {
+          setIsProcessing(false)
+        }
+      }
+      session.oncancel = () => {
+        setPaymentError('Paiement Apple Pay annulé.')
+      }
+      session.begin()
+    } catch (err: unknown) {
+      setPaymentError(err instanceof Error ? err.message : 'Erreur Apple Pay.')
+    }
+  }
 
   function updateField<K extends keyof BillingFormState>(key: K, value: BillingFormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -326,8 +650,57 @@ export function Checkout() {
     return nextErrors
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setPaymentError(null)
+
+    if (paymentMethod === 'card' && paypalConfig.isConfigured && cardFieldsReady && cardFieldsRef.current) {
+      const billingErrors = validateBillingOnly()
+      if (Object.keys(billingErrors).length > 0) {
+        setErrors(billingErrors)
+        return
+      }
+      setIsProcessing(true)
+      try {
+        await cardFieldsRef.current.submit()
+      } catch (err: unknown) {
+        setPaymentError(err instanceof Error ? err.message : 'Erreur lors du paiement par carte.')
+        setIsProcessing(false)
+      }
+      return
+    }
+
+    if (paymentMethod === 'google_pay') {
+      const billingErrors = validateBillingOnly()
+      if (Object.keys(billingErrors).length > 0) {
+        setErrors(billingErrors)
+        return
+      }
+      await handleGooglePayClick()
+      return
+    }
+
+    if (paymentMethod === 'apple_pay') {
+      const billingErrors = validateBillingOnly()
+      if (Object.keys(billingErrors).length > 0) {
+        setErrors(billingErrors)
+        return
+      }
+      await handleApplePayClick()
+      return
+    }
+
+    if (paymentMethod === 'paypal') {
+      const billingErrors = validateBillingOnly()
+      if (Object.keys(billingErrors).length > 0) {
+        setErrors(billingErrors)
+        return
+      }
+      setPaymentError('Utilisez le bouton PayPal officiel ci-dessus pour finaliser votre commande.')
+      return
+    }
+
+    // Offline UI fallback when VITE_PAYPAL_CLIENT_ID is not yet configured
     const validationErrors = validateForm()
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
@@ -581,7 +954,23 @@ export function Checkout() {
                 </div>
               </div>
 
-              <p className="mb-3 text-sm font-medium text-ink-600">Paiement instantané :</p>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="m-0 text-sm font-medium text-ink-600">Paiement instantané :</p>
+                {paypalConfig.isConfigured && paypalConfig.sandbox && (
+                  <span className="rounded-full bg-gold-100 px-3 py-0.5 text-xs font-semibold text-gold-900">
+                    Mode Test — PayPal Sandbox
+                  </span>
+                )}
+              </div>
+
+              {paymentError && (
+                <div
+                  className="mb-4 rounded-xl border border-danger-700/30 bg-red-50 px-4 py-3 text-sm font-medium text-danger-700"
+                  role="alert"
+                >
+                  {paymentError}
+                </div>
+              )}
 
               <div className="flex flex-col gap-3" role="radiogroup" aria-label="Moyen de paiement">
                 {/* Card */}
@@ -609,7 +998,51 @@ export function Checkout() {
                     </span>
                   </button>
 
-                  {paymentMethod === 'card' && (
+                  {paymentMethod === 'card' && paypalConfig.isConfigured ? (
+                    <div className="flex flex-col gap-4 border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
+                      <p className="m-0 text-xs text-ink-600">
+                        Champs sécurisés hébergés par PayPal (conformité PCI).
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-sm font-semibold text-ink-900">
+                          Numéro de carte bancaire
+                        </span>
+                        <div
+                          id="paypal-card-number"
+                          className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="flex flex-col gap-1.5">
+                          <span className="text-sm font-semibold text-ink-900">
+                            Date d&apos;expiration
+                          </span>
+                          <div
+                            id="paypal-card-expiry"
+                            className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <span className="text-sm font-semibold text-ink-900">
+                            Cryptogramme (CVC)
+                          </span>
+                          <div
+                            id="paypal-card-cvv"
+                            className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-sm font-semibold text-ink-900">
+                          Nom inscrit sur la carte
+                        </span>
+                        <div
+                          id="paypal-card-name"
+                          className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                        />
+                      </div>
+                    </div>
+                  ) : paymentMethod === 'card' && (
                     <div className="flex flex-col gap-4 border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
                       <div className="flex flex-col gap-1.5">
                         <label
@@ -921,7 +1354,8 @@ export function Checkout() {
 
               <div className="pt-2">
                 <button
-                  className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold-600 text-base font-semibold text-ink-900 shadow-[0_20px_32px_-8px_rgba(202,138,4,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-500 active:translate-y-0"
+                  className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold-600 text-base font-semibold text-ink-900 shadow-[0_20px_32px_-8px_rgba(202,138,4,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-500 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  disabled={isProcessing}
                   type="submit"
                 >
                   <svg
@@ -938,7 +1372,7 @@ export function Checkout() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span>Valider et payer ma commande</span>
+                  <span>{isProcessing ? 'Traitement en cours...' : 'Valider et payer ma commande'}</span>
                 </button>
                 <p className="mt-2 text-center text-xs font-semibold text-ink-600">
                   Déploiement immédiat de l&apos;équipe technique sous 24h ouvrées
@@ -1084,10 +1518,23 @@ export function Checkout() {
             <h2 className="m-0 mb-2 text-xl font-semibold text-ink-900" id="checkout-success-title">
               Commande validée avec succès !
             </h2>
-            <p className="mb-6 text-base text-ink-600">
+            <p className="mb-4 text-base text-ink-600">
               Votre paiement est validé. Votre expert dédié prend en charge votre établissement sous
               24h ouvrées. Un email récapitulatif vous a été envoyé.
             </p>
+            {completedOrder && (
+              <div className="mb-6 w-full rounded-xl bg-mist-50 px-4 py-3 text-left text-xs text-ink-600">
+                <div>
+                  <strong className="text-ink-900">Commande :</strong> {completedOrder.orderId}
+                </div>
+                {completedOrder.captureId && (
+                  <div>
+                    <strong className="text-ink-900">Transaction :</strong>{' '}
+                    {completedOrder.captureId}
+                  </div>
+                )}
+              </div>
+            )}
             <Link
               className="w-full rounded-full bg-brand-700 py-3 text-center text-sm font-semibold text-white transition-all hover:bg-brand-800"
               to="/"
