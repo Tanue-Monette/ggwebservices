@@ -11,7 +11,6 @@ import { buttonClassName } from '@/design-system/components/buttonStyles'
 import { PricingCard } from '@/design-system/components/PricingCard'
 import { Reveal } from '@/design-system/components/Reveal'
 import { Section } from '@/design-system/components/Section'
-import { Blob } from '@/design-system/decor'
 import { setPageMeta } from '@/lib/pageMeta'
 
 const heroPillIcons: Record<string, ReactNode> = {
@@ -122,16 +121,7 @@ export function Services() {
   return (
     <>
       {/* Hero */}
-      <Section
-        background="brand"
-        decor="rich"
-        decoration={
-          <Blob
-            tone="brand"
-            className="hidden size-80 opacity-25 blur-2xl md:block -top-20 -right-12"
-          />
-        }
-      >
+      <Section background="brand" decor="calm">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
           <p className="rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-bold tracking-widest text-brand-100 uppercase">
             {servicesCopy.eyebrow}
