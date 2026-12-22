@@ -54,10 +54,16 @@ export function PricingCard({
   footer,
 }: Props) {
   const isInternal = ctaHref.startsWith('/')
-  const ctaClass = buttonClassName({
-    variant: recommended ? 'accent' : 'primary',
-    className: 'w-full',
-  })
+  const ctaClass = recommended
+    ? buttonClassName({
+        variant: 'primary',
+        className:
+          'w-full bg-plum-700 text-white shadow-md hover:bg-plum-600 focus-visible:outline-white',
+      })
+    : buttonClassName({
+        variant: 'primary',
+        className: 'w-full',
+      })
 
   return (
     <article
@@ -127,7 +133,15 @@ export function PricingCard({
             {ctaLabel}
           </Link>
         ) : (
-          <Button href={ctaHref} variant={recommended ? 'accent' : 'primary'} className="w-full">
+          <Button
+            href={ctaHref}
+            variant="primary"
+            className={
+              recommended
+                ? 'w-full bg-plum-700 text-white shadow-md hover:bg-plum-600 focus-visible:outline-white'
+                : 'w-full'
+            }
+          >
             {ctaLabel}
           </Button>
         )}

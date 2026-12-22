@@ -40,32 +40,42 @@ export function OpenStreetMap({
     }).addTo(map)
 
     const markerElement = document.createElement('div')
-    markerElement.style.width = '44px'
-    markerElement.style.height = '44px'
-    markerElement.style.borderRadius = '14px'
-    markerElement.style.background = '#ffffff'
-    markerElement.style.border = '2.5px solid #0f766e'
-    markerElement.style.boxShadow = '0 8px 20px rgba(15, 42, 40, 0.22)'
-    markerElement.style.display = 'flex'
-    markerElement.style.alignItems = 'center'
-    markerElement.style.justifyContent = 'center'
-    markerElement.style.padding = '5px'
+    markerElement.style.width = '48px'
+    markerElement.style.height = '60px'
+    markerElement.style.position = 'relative'
+
+    const pin = document.createElement('div')
+    pin.style.width = '44px'
+    pin.style.height = '44px'
+    pin.style.borderRadius = '50% 50% 50% 0'
+    pin.style.transform = 'rotate(-45deg)'
+    pin.style.position = 'absolute'
+    pin.style.left = '2px'
+    pin.style.top = '4px'
+    pin.style.background = '#ffffff'
+    pin.style.border = '3px solid #dc2626'
+    pin.style.boxShadow = '-4px 4px 12px rgba(15, 42, 40, 0.25)'
+    pin.style.display = 'flex'
+    pin.style.alignItems = 'center'
+    pin.style.justifyContent = 'center'
 
     const img = document.createElement('img')
     img.src = logoSrc
     img.alt = popupTitle
-    img.style.width = '100%'
-    img.style.height = '100%'
+    img.style.width = '28px'
+    img.style.height = '28px'
     img.style.objectFit = 'contain'
-    img.style.borderRadius = '8px'
-    markerElement.appendChild(img)
+    img.style.transform = 'rotate(45deg)'
+    img.style.borderRadius = '50%'
+    pin.appendChild(img)
+    markerElement.appendChild(pin)
 
     const logoIcon = L.divIcon({
       className: '',
       html: markerElement,
-      iconSize: [44, 44],
-      iconAnchor: [22, 44],
-      popupAnchor: [0, -44],
+      iconSize: [48, 60],
+      iconAnchor: [24, 57],
+      popupAnchor: [0, -54],
     })
 
     const popupContent = document.createElement('div')
