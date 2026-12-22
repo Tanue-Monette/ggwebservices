@@ -102,6 +102,18 @@ const actionMedia = {
   ),
 } as const
 
+const orderedPlans = (() => {
+  const list = [...plans]
+  const recommendedIndex = list.findIndex((plan) => plan.recommended)
+  if (recommendedIndex > -1 && recommendedIndex !== 1 && list.length >= 2) {
+    const [recommendedPlan] = list.splice(recommendedIndex, 1)
+    if (recommendedPlan) {
+      list.splice(1, 0, recommendedPlan)
+    }
+  }
+  return list
+})()
+
 export function Services() {
   useEffect(() => {
     setPageMeta(`${site.name} — Services et tarifs`, servicesCopy.metaDescription)
@@ -177,7 +189,7 @@ export function Services() {
         </div>
 
         <Reveal stagger className="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {plans.map((plan) => (
+          {orderedPlans.map((plan) => (
             <PricingCard
               key={plan.id}
               name={`${plan.tier} · ${plan.name}`}
@@ -188,7 +200,11 @@ export function Services() {
               ctaLabel={plan.ctaLabel}
               ctaHref={plan.ctaHref}
               recommended={plan.recommended}
-              className="shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"
+              className={
+                plan.recommended
+                  ? 'shadow-lg motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1'
+                  : 'shadow-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1'
+              }
             />
           ))}
         </Reveal>

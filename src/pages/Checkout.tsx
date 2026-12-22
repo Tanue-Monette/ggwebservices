@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { plans, type Plan } from '@/config/pricing'
 import { site } from '@/config/site'
+import { PayPalButtonContainer } from '@/design-system/components/PayPalButtonContainer'
 import { Reveal } from '@/design-system/components/Reveal'
 
-type PaymentMethod = 'card' | 'sepa'
+type PaymentMethod = 'card' | 'paypal' | 'google_pay' | 'apple_pay'
 
 type BillingFormState = {
   fullName: string
@@ -12,13 +13,10 @@ type BillingFormState = {
   siret: string
   email: string
   phone: string
-  address: string
   cardNumber: string
   cardExpiry: string
   cardCvc: string
   cardHolder: string
-  iban: string
-  bic: string
   termsAgree: boolean
 }
 
@@ -61,11 +59,6 @@ function formatExpiry(raw: string): string {
   const digits = raw.replace(/\D/g, '').slice(0, 4)
   if (digits.length <= 2) return digits
   return `${digits.slice(0, 2)}/${digits.slice(2)}`
-}
-
-function formatIban(raw: string): string {
-  const cleaned = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 34)
-  return cleaned.replace(/(.{4})(?=.)/g, '$1 ')
 }
 
 function isValidLuhn(digits: string): boolean {
@@ -119,6 +112,114 @@ function resolveCheckoutPlan(matchedPlan: Plan | undefined) {
   }
 }
 
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`size-5 shrink-0 text-ink-900 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      viewBox="0 0 24 24"
+    >
+      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function CardBrandLogos() {
+  return (
+    <span className="flex items-center gap-2" aria-hidden="true">
+      {/* Visa */}
+      <svg className="h-5 w-auto" viewBox="0 0 48 16" fill="none">
+        <path
+          d="M19.4 1.2L16.2 14.8H13.1L16.3 1.2H19.4ZM32.3 10.1L34 5.4L35 10.1H32.3ZM35.8 14.8H38.7L36.2 1.2H33.5C32.9 1.2 32.4 1.5 32.1 2.1L27.1 14.8H30.4L31.1 12.9H35.2L35.8 14.8ZM27.9 10.3C27.9 6.7 23 6.5 23 4.9C23 4.4 23.5 3.9 24.5 3.7C25 3.6 26.4 3.6 27.9 4.3L28.5 1.6C27.6 1.3 26.5 1 25.1 1C21.9 1 19.7 2.7 19.7 5.2C19.7 7 21.3 8 22.5 8.6C23.8 9.2 24.2 9.6 24.2 10.2C24.2 11 23.2 11.4 22.3 11.4C20.7 11.4 19.8 11 19 10.6L18.4 13.4C19.3 13.8 20.8 14.2 22.4 14.2C25.8 14.2 27.9 12.5 27.9 10.3ZM13.8 1.2L8.9 14.8H5.6L3.2 3.9C3.1 3.3 2.9 3.1 2.4 2.8C1.7 2.4 0.5 2 0 1.9L0.1 1.2H5.4C6.1 1.2 6.7 1.7 6.8 2.5L8 9.1L11.2 1.2H13.8Z"
+          fill="#1A4597"
+        />
+      </svg>
+      {/* Discover Network */}
+      <span className="flex flex-col items-end leading-none">
+        <span className="flex items-center text-[8px] font-black tracking-tight text-ink-900">
+          DISC
+          <span className="mx-px inline-block size-2 rounded-full bg-[#F47216]" />
+          VER
+        </span>
+        <span className="text-[6px] font-semibold tracking-wider text-ink-600">NETWORK</span>
+      </span>
+      {/* American Express */}
+      <span className="flex flex-col items-center leading-[0.85] text-[7px] font-black tracking-tight text-[#016FD0]">
+        <span>AMERICAN</span>
+        <span>EXPRESS</span>
+      </span>
+      {/* Mastercard */}
+      <svg className="h-5 w-auto" viewBox="0 0 32 20" fill="none">
+        <circle cx="12" cy="10" r="8" fill="#EB001B" />
+        <circle cx="20" cy="10" r="8" fill="#F79E1B" fillOpacity="0.92" />
+      </svg>
+    </span>
+  )
+}
+
+function PayPalBrandLogo() {
+  return (
+    <span className="flex items-center gap-1.5" aria-hidden="true">
+      <svg className="h-5 w-auto" viewBox="0 0 24 28" fill="none">
+        <path
+          d="M19.8 5.2C19.5 3.1 17.8 1.5 15 1.5H7.2C6.6 1.5 6.1 1.9 6 2.5L2.7 23.3C2.6 23.8 3 24.2 3.4 24.2H8.2L9.4 16.6L9.4 16.9C9.5 16.3 10 15.9 10.6 15.9H13.1C18 15.9 21.8 13.9 22.9 8.2C22.9 8 23 7.8 23 7.6C22.2 6.5 21.1 5.6 19.8 5.2Z"
+          fill="#003087"
+        />
+        <path
+          d="M10.6 15.9C10 15.9 9.5 16.3 9.4 16.9L8.2 24.2L7.7 26.8C7.6 27.2 7.9 27.6 8.3 27.6H12.4C12.9 27.6 13.3 27.2 13.4 26.7L14.2 21.4C14.3 20.9 14.7 20.5 15.2 20.5H15.9C20.1 20.5 23.4 18.8 24.3 13.9C24.7 11.8 24.5 10.1 23.4 8.9C23.1 8.5 22.7 8.2 22.2 8C21.3 13.9 17.6 15.9 12.6 15.9H10.6Z"
+          fill="#009CDE"
+        />
+      </svg>
+      <span className="text-lg font-extrabold italic tracking-tight text-[#003087]">
+        Pay<span className="text-[#009CDE]">Pal</span>
+      </span>
+    </span>
+  )
+}
+
+function GooglePayBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full border border-ink-900/75 bg-white px-2.5 py-0.5"
+      aria-hidden="true"
+    >
+      <svg className="size-4" viewBox="0 0 24 24">
+        <path
+          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          fill="#4285F4"
+        />
+        <path
+          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          fill="#34A853"
+        />
+        <path
+          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+          fill="#FBBC05"
+        />
+        <path
+          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+          fill="#EA4335"
+        />
+      </svg>
+      <span className="text-sm font-medium text-ink-600">Pay</span>
+    </span>
+  )
+}
+
+function ApplePayBadge() {
+  return (
+    <span className="inline-flex items-center gap-0.5 text-ink-900" aria-hidden="true">
+      <svg className="h-5 w-auto -mt-0.5" viewBox="0 0 20 24" fill="currentColor">
+        <path d="M16.12 12.66c-.02-2.28 1.86-3.38 1.94-3.43-1.06-1.55-2.71-1.76-3.3-1.78-1.4-.14-2.74.83-3.45.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.42-.93-2.44-3.74zM13.86 5.95c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.06-.52 2.69-1.26z" />
+      </svg>
+      <span className="text-lg font-medium tracking-tight">Pay</span>
+    </span>
+  )
+}
+
 const inputBaseClass =
   'w-full rounded-full bg-white px-5 py-3 text-base text-ink-900 placeholder:text-ink-600/60 shadow-[inset_0_0_0_1.5px_var(--color-mist-200)] focus:shadow-[0_0_0_3px_var(--color-brand-200),inset_0_0_0_1.5px_var(--color-brand-700)] outline-none transition-all'
 
@@ -148,13 +249,10 @@ export function Checkout() {
     siret: '',
     email: '',
     phone: '',
-    address: '',
     cardNumber: '',
     cardExpiry: '',
     cardCvc: '',
     cardHolder: '',
-    iban: '',
-    bic: '',
     termsAgree: false,
   })
 
@@ -194,10 +292,6 @@ export function Checkout() {
     if (form.phone.replace(/\D/g, '').length < 8) {
       nextErrors.phone = 'Veuillez saisir un numéro de téléphone valide.'
     }
-    if (!form.address.trim()) {
-      nextErrors.address = "Veuillez renseigner l'adresse postale de l'activité."
-    }
-
     if (paymentMethod === 'card') {
       const cardDigits = form.cardNumber.replace(/\D/g, '')
       if (cardDigits.length < 13 || cardDigits.length > 19 || !isValidLuhn(cardDigits)) {
@@ -221,15 +315,6 @@ export function Checkout() {
       }
       if (!form.cardHolder.trim()) {
         nextErrors.cardHolder = 'Veuillez saisir le nom inscrit sur la carte.'
-      }
-    } else {
-      const ibanClean = form.iban.replace(/\s+/g, '').toUpperCase()
-      if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(ibanClean)) {
-        nextErrors.iban = 'Format IBAN invalide (ex. FR76...).'
-      }
-      const bicClean = form.bic.replace(/\s+/g, '').toUpperCase()
-      if (!/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bicClean)) {
-        nextErrors.bic = 'Code BIC / SWIFT invalide (8 ou 11 caractères).'
       }
     }
 
@@ -458,7 +543,7 @@ export function Checkout() {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1.5 md:col-span-2">
                   <label className="text-sm font-semibold text-ink-900" htmlFor="phone">
                     Téléphone direct *
                   </label>
@@ -474,26 +559,6 @@ export function Checkout() {
                   {errors.phone && (
                     <span className="px-2 text-xs text-danger-700" role="alert">
                       {errors.phone}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-semibold text-ink-900" htmlFor="address">
-                    Adresse postale de l&apos;activité *
-                  </label>
-                  <input
-                    className={errors.address ? inputErrorClass : inputBaseClass}
-                    id="address"
-                    onChange={(e) => updateField('address', e.target.value)}
-                    placeholder="12 Rue de la République, 75001 Paris"
-                    required
-                    type="text"
-                    value={form.address}
-                  />
-                  {errors.address && (
-                    <span className="px-2 text-xs text-danger-700" role="alert">
-                      {errors.address}
                     </span>
                   )}
                 </div>
@@ -516,263 +581,262 @@ export function Checkout() {
                 </div>
               </div>
 
-              <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-2">
-                <label className="cursor-pointer">
-                  <input
-                    checked={paymentMethod === 'card'}
-                    className="peer sr-only"
-                    name="payment_method"
-                    onChange={() => setPaymentMethod('card')}
-                    type="radio"
-                    value="card"
-                  />
-                  <div className="flex h-full flex-col justify-between rounded-2xl bg-brand-50 p-4 transition-all peer-checked:bg-mist-100 peer-checked:shadow-[inset_0_0_0_2px_var(--color-brand-700)]">
-                    <div className="mb-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1.5px_var(--color-brand-700)]">
-                          {paymentMethod === 'card' && (
-                            <span className="h-2 w-2 rounded-full bg-brand-700" />
-                          )}
-                        </span>
-                        <span className="text-sm font-bold text-ink-900">Carte Bancaire</span>
-                      </div>
-                      <svg
-                        aria-hidden="true"
-                        className="h-5 w-5 text-brand-700"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        viewBox="0 0 24 24"
-                      >
-                        <rect height="14" rx="2" width="20" x="2" y="5" />
-                        <path d="M2 10h20" />
-                      </svg>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-white px-2 py-0.5 text-[11px] font-bold text-ink-900">
-                        CB
-                      </span>
-                      <span className="rounded bg-white px-2 py-0.5 text-[11px] font-bold text-ink-900">
-                        VISA
-                      </span>
-                      <span className="rounded bg-white px-2 py-0.5 text-[11px] font-bold text-ink-900">
-                        MASTERCARD
-                      </span>
-                    </div>
-                  </div>
-                </label>
+              <p className="mb-3 text-sm font-medium text-ink-600">Paiement instantané :</p>
 
-                <label className="cursor-pointer">
-                  <input
-                    checked={paymentMethod === 'sepa'}
-                    className="peer sr-only"
-                    name="payment_method"
-                    onChange={() => setPaymentMethod('sepa')}
-                    type="radio"
-                    value="sepa"
-                  />
-                  <div className="flex h-full flex-col justify-between rounded-2xl bg-brand-50 p-4 transition-all peer-checked:bg-mist-100 peer-checked:shadow-[inset_0_0_0_2px_var(--color-brand-700)]">
-                    <div className="mb-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1.5px_var(--color-mist-200)]">
-                          {paymentMethod === 'sepa' && (
-                            <span className="h-2 w-2 rounded-full bg-brand-700" />
-                          )}
-                        </span>
-                        <span className="text-sm font-bold text-ink-900">
-                          Prélèvement SEPA / Virement
-                        </span>
-                      </div>
-                      <svg
-                        aria-hidden="true"
-                        className="h-5 w-5 text-ink-600"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <span className="text-sm text-ink-600">
-                      Idéal pour les entreprises &amp; sociétés
+              <div className="flex flex-col gap-3" role="radiogroup" aria-label="Moyen de paiement">
+                {/* Card */}
+                <div
+                  className={`overflow-hidden rounded-xl bg-white transition-all ${
+                    paymentMethod === 'card'
+                      ? 'border-2 border-brand-700 shadow-sm'
+                      : 'border border-mist-200 hover:border-brand-300'
+                  }`}
+                >
+                  <button
+                    aria-checked={paymentMethod === 'card'}
+                    aria-expanded={paymentMethod === 'card'}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    onClick={() => setPaymentMethod('card')}
+                    role="radio"
+                    type="button"
+                  >
+                    <span className="text-base font-semibold text-ink-900">Carte bancaire</span>
+                    <span className="flex items-center gap-3">
+                      <span className="hidden sm:inline-flex">
+                        <CardBrandLogos />
+                      </span>
+                      <ChevronIcon open={paymentMethod === 'card'} />
                     </span>
-                  </div>
-                </label>
-              </div>
+                  </button>
 
-              {paymentMethod === 'card' ? (
-                <div className="flex flex-col gap-4 rounded-2xl bg-brand-50 p-6">
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      className="flex items-center justify-between text-sm font-semibold text-ink-900"
-                      htmlFor="cardNumber"
-                    >
-                      <span>Numéro de carte bancaire</span>
-                      <svg
-                        aria-hidden="true"
-                        className="h-4 w-4 text-brand-700"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        viewBox="0 0 24 24"
-                      >
-                        <rect height="11" rx="2" width="18" x="3" y="11" />
-                        <path d="M7 11V7a5 5 0 0110 0v4" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </label>
-                    <div className="relative">
-                      <input
-                        autoComplete="cc-number"
-                        className={errors.cardNumber ? inputErrorClass : inputBaseClass}
-                        id="cardNumber"
-                        inputMode="numeric"
-                        maxLength={19}
-                        onChange={(e) => updateField('cardNumber', formatCardNumber(e.target.value))}
-                        placeholder="4532 •••• •••• 8890"
-                        type="text"
-                        value={form.cardNumber}
-                      />
-                    </div>
-                    {errors.cardNumber && (
-                      <span className="px-2 text-xs text-danger-700" role="alert">
-                        {errors.cardNumber}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-sm font-semibold text-ink-900" htmlFor="cardExpiry">
-                        Date d&apos;expiration
-                      </label>
-                      <input
-                        autoComplete="cc-exp"
-                        className={errors.cardExpiry ? inputErrorClass : inputBaseClass}
-                        id="cardExpiry"
-                        inputMode="numeric"
-                        maxLength={5}
-                        onChange={(e) => updateField('cardExpiry', formatExpiry(e.target.value))}
-                        placeholder="MM/AA"
-                        type="text"
-                        value={form.cardExpiry}
-                      />
-                      {errors.cardExpiry && (
-                        <span className="px-2 text-xs text-danger-700" role="alert">
-                          {errors.cardExpiry}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="text-sm font-semibold text-ink-900" htmlFor="cardCvc">
-                          Cryptogramme (CVC)
-                        </label>
-                        <span
-                          className="cursor-help text-xs text-ink-600"
-                          title="3 chiffres au dos de votre carte"
+                  {paymentMethod === 'card' && (
+                    <div className="flex flex-col gap-4 border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
+                      <div className="flex flex-col gap-1.5">
+                        <label
+                          className="flex items-center justify-between text-sm font-semibold text-ink-900"
+                          htmlFor="cardNumber"
                         >
-                          ?
-                        </span>
+                          <span>Numéro de carte bancaire</span>
+                          <svg
+                            aria-hidden="true"
+                            className="h-4 w-4 text-brand-700"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            viewBox="0 0 24 24"
+                          >
+                            <rect height="11" rx="2" width="18" x="3" y="11" />
+                            <path
+                              d="M7 11V7a5 5 0 0110 0v4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </label>
+                        <input
+                          autoComplete="cc-number"
+                          className={errors.cardNumber ? inputErrorClass : inputBaseClass}
+                          id="cardNumber"
+                          inputMode="numeric"
+                          maxLength={19}
+                          onChange={(e) =>
+                            updateField('cardNumber', formatCardNumber(e.target.value))
+                          }
+                          placeholder="4532 •••• •••• 8890"
+                          type="text"
+                          value={form.cardNumber}
+                        />
+                        {errors.cardNumber && (
+                          <span className="px-2 text-xs text-danger-700" role="alert">
+                            {errors.cardNumber}
+                          </span>
+                        )}
                       </div>
-                      <input
-                        autoComplete="cc-csc"
-                        className={errors.cardCvc ? inputErrorClass : inputBaseClass}
-                        id="cardCvc"
-                        inputMode="numeric"
-                        maxLength={4}
-                        onChange={(e) =>
-                          updateField('cardCvc', e.target.value.replace(/\D/g, '').slice(0, 4))
-                        }
-                        placeholder="•••"
-                        type="password"
-                        value={form.cardCvc}
-                      />
-                      {errors.cardCvc && (
-                        <span className="px-2 text-xs text-danger-700" role="alert">
-                          {errors.cardCvc}
-                        </span>
-                      )}
+
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-sm font-semibold text-ink-900" htmlFor="cardExpiry">
+                            Date d&apos;expiration
+                          </label>
+                          <input
+                            autoComplete="cc-exp"
+                            className={errors.cardExpiry ? inputErrorClass : inputBaseClass}
+                            id="cardExpiry"
+                            inputMode="numeric"
+                            maxLength={5}
+                            onChange={(e) =>
+                              updateField('cardExpiry', formatExpiry(e.target.value))
+                            }
+                            placeholder="MM/AA"
+                            type="text"
+                            value={form.cardExpiry}
+                          />
+                          {errors.cardExpiry && (
+                            <span className="px-2 text-xs text-danger-700" role="alert">
+                              {errors.cardExpiry}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between">
+                            <label className="text-sm font-semibold text-ink-900" htmlFor="cardCvc">
+                              Cryptogramme (CVC)
+                            </label>
+                            <span
+                              className="cursor-help text-xs text-ink-600"
+                              title="3 chiffres au dos de votre carte"
+                            >
+                              ?
+                            </span>
+                          </div>
+                          <input
+                            autoComplete="cc-csc"
+                            className={errors.cardCvc ? inputErrorClass : inputBaseClass}
+                            id="cardCvc"
+                            inputMode="numeric"
+                            maxLength={4}
+                            onChange={(e) =>
+                              updateField('cardCvc', e.target.value.replace(/\D/g, '').slice(0, 4))
+                            }
+                            placeholder="•••"
+                            type="password"
+                            value={form.cardCvc}
+                          />
+                          {errors.cardCvc && (
+                            <span className="px-2 text-xs text-danger-700" role="alert">
+                              {errors.cardCvc}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5">
+                        <label className="text-sm font-semibold text-ink-900" htmlFor="cardHolder">
+                          Nom inscrit sur la carte
+                        </label>
+                        <input
+                          autoComplete="cc-name"
+                          className={errors.cardHolder ? inputErrorClass : inputBaseClass}
+                          id="cardHolder"
+                          onChange={(e) => updateField('cardHolder', e.target.value.toUpperCase())}
+                          placeholder="Ex. THOMAS RENAUD"
+                          type="text"
+                          value={form.cardHolder}
+                        />
+                        {errors.cardHolder && (
+                          <span className="px-2 text-xs text-danger-700" role="alert">
+                            {errors.cardHolder}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-semibold text-ink-900" htmlFor="cardHolder">
-                      Nom inscrit sur la carte
-                    </label>
-                    <input
-                      autoComplete="cc-name"
-                      className={errors.cardHolder ? inputErrorClass : inputBaseClass}
-                      id="cardHolder"
-                      onChange={(e) => updateField('cardHolder', e.target.value.toUpperCase())}
-                      placeholder="Ex. THOMAS RENAUD"
-                      type="text"
-                      value={form.cardHolder}
-                    />
-                    {errors.cardHolder && (
-                      <span className="px-2 text-xs text-danger-700" role="alert">
-                        {errors.cardHolder}
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
-              ) : (
-                <div className="flex flex-col gap-4 rounded-2xl bg-brand-50 p-6">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-semibold text-ink-900" htmlFor="iban">
-                      IBAN de l&apos;établissement
-                    </label>
-                    <input
-                      className={errors.iban ? inputErrorClass : inputBaseClass}
-                      id="iban"
-                      onChange={(e) => updateField('iban', formatIban(e.target.value))}
-                      placeholder="FR76 •••• •••• •••• •••• •••• •••"
-                      type="text"
-                      value={form.iban}
-                    />
-                    {errors.iban && (
-                      <span className="px-2 text-xs text-danger-700" role="alert">
-                        {errors.iban}
-                      </span>
-                    )}
-                  </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-semibold text-ink-900" htmlFor="bic">
-                      Code BIC / SWIFT
-                    </label>
-                    <input
-                      className={errors.bic ? inputErrorClass : inputBaseClass}
-                      id="bic"
-                      maxLength={11}
-                      onChange={(e) =>
-                        updateField(
-                          'bic',
-                          e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 11),
-                        )
-                      }
-                      placeholder="BNPAFRPPXXX"
-                      type="text"
-                      value={form.bic}
-                    />
-                    {errors.bic && (
-                      <span className="px-2 text-xs text-danger-700" role="alert">
-                        {errors.bic}
-                      </span>
-                    )}
-                  </div>
+                {/* PayPal */}
+                <div
+                  className={`overflow-hidden rounded-xl bg-white transition-all ${
+                    paymentMethod === 'paypal'
+                      ? 'border-2 border-brand-700 shadow-sm'
+                      : 'border border-mist-200 hover:border-brand-300'
+                  }`}
+                >
+                  <button
+                    aria-checked={paymentMethod === 'paypal'}
+                    aria-expanded={paymentMethod === 'paypal'}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    onClick={() => setPaymentMethod('paypal')}
+                    role="radio"
+                    type="button"
+                  >
+                    <span className="text-base font-semibold text-ink-900">PayPal</span>
+                    <span className="flex items-center gap-3">
+                      <PayPalBrandLogo />
+                      <ChevronIcon open={paymentMethod === 'paypal'} />
+                    </span>
+                  </button>
 
-                  <p className="m-0 text-sm text-ink-600">
-                    Mandat de prélèvement interentreprises B2B / SEPA Core certifié conforme aux
-                    normes bancaires européennes.
-                  </p>
+                  {paymentMethod === 'paypal' && (
+                    <div className="flex flex-col gap-3 border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
+                      <p className="m-0 text-sm text-ink-600">
+                        Réglez en toute sécurité avec votre compte PayPal ou votre carte liée à
+                        PayPal.
+                      </p>
+                      <PayPalButtonContainer
+                        id="paypal-button-container"
+                        placeholder="Le bouton PayPal officiel s'affichera ici lors de la connexion au SDK PayPal."
+                      />
+                    </div>
+                  )}
                 </div>
-              )}
+
+                {/* Google Pay */}
+                <div
+                  className={`overflow-hidden rounded-xl bg-white transition-all ${
+                    paymentMethod === 'google_pay'
+                      ? 'border-2 border-brand-700 shadow-sm'
+                      : 'border border-mist-200 hover:border-brand-300'
+                  }`}
+                >
+                  <button
+                    aria-checked={paymentMethod === 'google_pay'}
+                    aria-expanded={paymentMethod === 'google_pay'}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    onClick={() => setPaymentMethod('google_pay')}
+                    role="radio"
+                    type="button"
+                  >
+                    <span className="text-base font-semibold text-ink-900">Google Pay</span>
+                    <span className="flex items-center gap-3">
+                      <GooglePayBadge />
+                      <ChevronIcon open={paymentMethod === 'google_pay'} />
+                    </span>
+                  </button>
+
+                  {paymentMethod === 'google_pay' && (
+                    <div className="border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
+                      <p className="m-0 text-sm text-ink-600">
+                        Le paiement rapide Google Pay sera lancé à la validation de votre commande
+                        sur les navigateurs et appareils compatibles.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Apple Pay */}
+                <div
+                  className={`overflow-hidden rounded-xl bg-white transition-all ${
+                    paymentMethod === 'apple_pay'
+                      ? 'border-2 border-brand-700 shadow-sm'
+                      : 'border border-mist-200 hover:border-brand-300'
+                  }`}
+                >
+                  <button
+                    aria-checked={paymentMethod === 'apple_pay'}
+                    aria-expanded={paymentMethod === 'apple_pay'}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    onClick={() => setPaymentMethod('apple_pay')}
+                    role="radio"
+                    type="button"
+                  >
+                    <span className="text-base font-semibold text-ink-900">Apple Pay</span>
+                    <span className="flex items-center gap-3">
+                      <ApplePayBadge />
+                      <ChevronIcon open={paymentMethod === 'apple_pay'} />
+                    </span>
+                  </button>
+
+                  {paymentMethod === 'apple_pay' && (
+                    <div className="border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
+                      <p className="m-0 text-sm text-ink-600">
+                        Le paiement rapide Apple Pay sera lancé via Touch ID ou Face ID à la
+                        validation sur Safari et les appareils Apple compatibles.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
             </section>
 
             {/* Section 3: Reassurance, Consent & Submit */}
