@@ -1,0 +1,14 @@
+# Minimal Supabase function configuration for CI/CD and local CLI consistency.
+
+[functions.paypal-create-order]
+verify_jwt = true
+
+[functions.paypal-capture-order]
+verify_jwt = true
+
+[functions.paypal-client-token]
+verify_jwt = true
+
+[functions.paypal-webhook]
+# PayPal webhooks do not send a Supabase JWT; signature is verified inside the function.
+verify_jwt = false
