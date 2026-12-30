@@ -35,17 +35,17 @@ export type PayPalClientConfig = {
 
 export function getPayPalClientConfig(): PayPalClientConfig {
   const clientId =
-    typeof import.meta.env.VITE_PAYPAL_CLIENT_ID === 'string'
-      ? import.meta.env.VITE_PAYPAL_CLIENT_ID.trim()
+    typeof import.meta.env.PAYPAL_CLIENT_ID === 'string'
+      ? import.meta.env.PAYPAL_CLIENT_ID.trim()
       : ''
   const sandboxRaw =
-    typeof import.meta.env.VITE_PAYPAL_SANDBOX === 'string'
-      ? import.meta.env.VITE_PAYPAL_SANDBOX.trim().toLowerCase()
+    typeof import.meta.env.PAYPAL_SANDBOX === 'string'
+      ? import.meta.env.PAYPAL_SANDBOX.trim().toLowerCase()
       : 'true'
   const region =
-    typeof import.meta.env.VITE_PAYPAL_REGION === 'string' &&
-    import.meta.env.VITE_PAYPAL_REGION.trim() !== ''
-      ? import.meta.env.VITE_PAYPAL_REGION.trim().toUpperCase()
+    typeof import.meta.env.PAYPAL_REGION === 'string' &&
+    import.meta.env.PAYPAL_REGION.trim() !== ''
+      ? import.meta.env.PAYPAL_REGION.trim().toUpperCase()
       : 'CA'
 
   return {
@@ -58,17 +58,17 @@ export function getPayPalClientConfig(): PayPalClientConfig {
 
 function getEdgeFunctionConfig() {
   const supabaseUrl =
-    typeof import.meta.env.VITE_SUPABASE_URL === 'string'
-      ? import.meta.env.VITE_SUPABASE_URL.trim().replace(/\/+$/, '')
+    typeof import.meta.env.SUPABASE_URL === 'string'
+      ? import.meta.env.SUPABASE_URL.trim().replace(/\/+$/, '')
       : ''
   const anonKey =
-    typeof import.meta.env.VITE_SUPABASE_ANON_KEY === 'string'
-      ? import.meta.env.VITE_SUPABASE_ANON_KEY.trim()
+    typeof import.meta.env.SUPABASE_ANON_KEY === 'string'
+      ? import.meta.env.SUPABASE_ANON_KEY.trim()
       : ''
 
   if (!supabaseUrl || !anonKey) {
     throw new Error(
-      'Configuration Supabase manquante (VITE_SUPABASE_URL ou VITE_SUPABASE_ANON_KEY).',
+      'Configuration Supabase manquante (SUPABASE_URL ou SUPABASE_ANON_KEY).',
     )
   }
 
@@ -256,7 +256,7 @@ export function loadPayPalSdk(): Promise<PayPalSdkInstance> {
   const config = getPayPalClientConfig()
   if (!config.isConfigured) {
     return Promise.reject(
-      new Error('VITE_PAYPAL_CLIENT_ID manquant dans votre fichier .env.'),
+      new Error('PAYPAL_CLIENT_ID manquant dans votre fichier .env.'),
     )
   }
 

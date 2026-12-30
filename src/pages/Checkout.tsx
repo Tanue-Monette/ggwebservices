@@ -538,7 +538,7 @@ export function Checkout() {
   useEffect(() => {
     if (!paypalConfig.isConfigured) {
       setGooglePayStatus('unavailable')
-      setGooglePayNote('Ajoutez VITE_PAYPAL_CLIENT_ID pour activer Google Pay.')
+      setGooglePayNote('Ajoutez PAYPAL_CLIENT_ID pour activer Google Pay.')
       return
     }
     if (!paypalSdk) return
@@ -602,7 +602,7 @@ export function Checkout() {
     }
     if (!paypalConfig.isConfigured) {
       setApplePayStatus('unavailable')
-      setApplePayNote('Ajoutez VITE_PAYPAL_CLIENT_ID pour activer Apple Pay.')
+      setApplePayNote('Ajoutez PAYPAL_CLIENT_ID pour activer Apple Pay.')
       return
     }
     if (!paypalSdk) return

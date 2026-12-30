@@ -8,7 +8,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
-  envPrefix: ['VITE_', 'CONTACT_'],
+  envPrefix: [
+    'CONTACT_',
+    'API_URL',
+    'MAP_LAT',
+    'MAP_LNG',
+    'SUPABASE_URL',
+    'SUPABASE_ANON_KEY',
+    'PAYPAL_CLIENT_ID',
+    'PAYPAL_SANDBOX',
+    'PAYPAL_REGION',
+  ],
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

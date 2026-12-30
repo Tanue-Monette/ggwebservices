@@ -35,7 +35,7 @@ function toAppError(error: unknown): AppError {
 }
 
 const http: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.API_URL,
   timeout: 10_000,
   headers: {
     Accept: 'application/json',

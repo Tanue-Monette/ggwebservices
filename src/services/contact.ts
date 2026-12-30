@@ -10,11 +10,11 @@ export type ContactPayload = {
 
 /**
  * Contact form submission.
- * - Dev without `VITE_API_URL`: resolves after a short delay (manual UI test).
- * - Production without `VITE_API_URL`: rejects — never fake success.
+ * - Dev without `API_URL`: resolves after a short delay (manual UI test).
+ * - Production without `API_URL`: rejects — never fake success.
  */
 export async function sendContactMessage(payload: ContactPayload): Promise<void> {
-  const apiUrl = import.meta.env.VITE_API_URL
+  const apiUrl = import.meta.env.API_URL
 
   if (!apiUrl) {
     if (import.meta.env.DEV) {
