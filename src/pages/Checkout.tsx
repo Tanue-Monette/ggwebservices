@@ -281,6 +281,31 @@ const inputBaseClass =
 const inputErrorClass =
   'w-full rounded-full bg-white px-5 py-3 text-base text-ink-900 placeholder:text-ink-600/60 shadow-[inset_0_0_0_1.5px_var(--color-danger-700)] focus:shadow-[0_0_0_3px_rgb(185_28_28_/_0.2),inset_0_0_0_1.5px_var(--color-danger-700)] outline-none transition-all'
 
+const cardFieldWrapperClass =
+  'flex h-12 w-full items-center overflow-hidden rounded-full bg-white px-5 shadow-[inset_0_0_0_1.5px_var(--color-mist-200)] transition-all focus-within:shadow-[0_0_0_3px_var(--color-brand-200),inset_0_0_0_1.5px_var(--color-brand-700)]'
+
+const paypalCardFieldStyles = {
+  input: {
+    'font-size': '16px',
+    'font-family': "'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    'font-weight': '400',
+    color: '#0f2a28',
+    padding: '0',
+    'background-color': 'transparent',
+    border: 'none',
+    outline: 'none',
+  },
+  '.invalid': {
+    color: '#b91c1c',
+  },
+  ':focus': {
+    color: '#0f2a28',
+  },
+  '::placeholder': {
+    color: 'rgba(75, 95, 93, 0.6)',
+  },
+}
+
 export function Checkout() {
   const [searchParams] = useSearchParams()
   const location = useLocation()
@@ -463,6 +488,7 @@ export function Checkout() {
     if (!numberEl) return
 
     const cardFields = paypalSdk.CardFields({
+      style: paypalCardFieldStyles,
       createOrder: async () => {
         setPaymentError(null)
         const order = await createPayPalOrder(summary.planId, 'card', getBillingPayload())
@@ -499,10 +525,10 @@ export function Checkout() {
 
     cardFieldsRef.current = cardFields
     Promise.all([
-      cardFields.NameField().render('#paypal-card-name'),
-      cardFields.NumberField().render('#paypal-card-number'),
-      cardFields.ExpiryField().render('#paypal-card-expiry'),
-      cardFields.CVVField().render('#paypal-card-cvv'),
+      cardFields.NameField({ placeholder: 'Ex. THOMAS RENAUD' }).render('#paypal-card-name'),
+      cardFields.NumberField({ placeholder: '4532 •••• •••• 8890' }).render('#paypal-card-number'),
+      cardFields.ExpiryField({ placeholder: 'MM/AA' }).render('#paypal-card-expiry'),
+      cardFields.CVVField({ placeholder: '•••' }).render('#paypal-card-cvv'),
     ])
       .then(() => setCardFieldsReady(true))
       .catch(() => setCardFieldsReady(false))
@@ -1170,7 +1196,7 @@ export function Checkout() {
                         </span>
                         <div
                           id="paypal-card-number"
-                          className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                          className={cardFieldWrapperClass}
                         />
                       </div>
                       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -1180,7 +1206,7 @@ export function Checkout() {
                           </span>
                           <div
                             id="paypal-card-expiry"
-                            className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                            className={cardFieldWrapperClass}
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
@@ -1189,7 +1215,7 @@ export function Checkout() {
                           </span>
                           <div
                             id="paypal-card-cvv"
-                            className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                            className={cardFieldWrapperClass}
                           />
                         </div>
                       </div>
@@ -1199,7 +1225,7 @@ export function Checkout() {
                         </span>
                         <div
                           id="paypal-card-name"
-                          className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
+                          className={cardFieldWrapperClass}
                         />
                       </div>
                       <button
