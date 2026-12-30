@@ -125,6 +125,22 @@ export function getPayPalClientToken(): Promise<{ clientToken: string }> {
 }
 
 // Lightweight global typing for the dynamically loaded PayPal JS SDK
+export type GooglePaySdkConfig = {
+  isEligible: boolean
+  apiVersion: number
+  apiVersionMinor: number
+  allowedPaymentMethods: unknown[]
+  merchantInfo: Record<string, unknown>
+}
+
+export type ApplePaySdkConfig = {
+  isEligible: boolean
+  countryCode: string
+  currencyCode: string
+  merchantCapabilities: string[]
+  supportedNetworks: string[]
+}
+
 export type PayPalSdkInstance = {
   FUNDING: {
     PAYPAL: string
@@ -193,6 +209,14 @@ declare global {
           PaymentsClient: new (options: { environment: 'TEST' | 'PRODUCTION' }) => {
             isReadyToPay: (req: unknown) => Promise<{ result: boolean }>
             loadPaymentData: (req: unknown) => Promise<{ paymentMethodData: unknown }>
+            createButton: (options: {
+              onClick: () => void
+              buttonColor?: 'default' | 'black' | 'white'
+              buttonType?: 'buy' | 'donate' | 'plain' | 'pay' | 'checkout'
+              buttonSizeMode?: 'static' | 'fill'
+              buttonLocale?: string
+              allowedPaymentMethods?: unknown[]
+            }) => HTMLElement
           }
         }
       }

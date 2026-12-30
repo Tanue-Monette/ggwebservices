@@ -10,6 +10,8 @@ import {
   getPayPalClientConfig,
   loadGooglePayScript,
   loadPayPalSdk,
+  type ApplePaySdkConfig,
+  type GooglePaySdkConfig,
   type PayPalBillingInfo,
   type PayPalSdkInstance,
 } from '@/services/paypal'
@@ -235,6 +237,44 @@ function ApplePayBadge() {
   )
 }
 
+function PaymentPanelFooter() {
+  return (
+    <div className="flex flex-col gap-2 pt-1">
+      <div className="flex items-center gap-2 text-xs font-medium text-ink-600">
+        <svg
+          aria-hidden="true"
+          className="size-4 shrink-0 text-plum-700"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+        >
+          <rect height="11" rx="2" width="18" x="3" y="11" />
+          <path d="M7 11V7a5 5 0 0110 0v4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span>Paiements chiffrés et sécurisés</span>
+      </div>
+      <p className="m-0 text-xs leading-relaxed text-ink-600">
+        En validant votre commande, vous acceptez nos{' '}
+        <Link
+          className="font-semibold text-ink-900 underline hover:text-brand-700"
+          to="/conditions-generales-de-vente"
+        >
+          Conditions Générales de Vente
+        </Link>{' '}
+        et confirmez avoir lu notre{' '}
+        <Link
+          className="font-semibold text-ink-900 underline hover:text-brand-700"
+          to="/politique-de-confidentialite"
+        >
+          Politique de confidentialité
+        </Link>
+        .
+      </p>
+    </div>
+  )
+}
+
 const inputBaseClass =
   'w-full rounded-full bg-white px-5 py-3 text-base text-ink-900 placeholder:text-ink-600/60 shadow-[inset_0_0_0_1.5px_var(--color-mist-200)] focus:shadow-[0_0_0_3px_var(--color-brand-200),inset_0_0_0_1.5px_var(--color-brand-700)] outline-none transition-all'
 
@@ -267,7 +307,17 @@ export function Checkout() {
   const [paypalSdk, setPaypalSdk] = useState<PayPalSdkInstance | null>(null)
   const [cardFieldsReady, setCardFieldsReady] = useState(false)
   const [errors, setErrors] = useState<FormErrors>({})
+  const [googlePayStatus, setGooglePayStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const [googlePayNote, setGooglePayNote] = useState<string | null>(null)
+  const [applePayStatus, setApplePayStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+  const [applePayNote, setApplePayNote] = useState<string | null>(null)
   const cardFieldsRef = useRef<ReturnType<PayPalSdkInstance['CardFields']> | null>(null)
+  const googlePayConfigRef = useRef<GooglePaySdkConfig | null>(null)
+  const googlePayClientRef = useRef<InstanceType<
+    NonNullable<NonNullable<NonNullable<Window['google']>['payments']>['api']>['PaymentsClient']
+  > | null>(null)
+  const googlePayBtnContainerRef = useRef<HTMLDivElement | null>(null)
+  const applePayConfigRef = useRef<ApplePaySdkConfig | null>(null)
   const formRef = useRef<BillingFormState | null>(null)
   const [form, setForm] = useState<BillingFormState>({
     fullName: '',
@@ -458,31 +508,155 @@ export function Checkout() {
       .catch(() => setCardFieldsReady(false))
   }, [paypalSdk, paymentMethod, summary.planId])
 
-  async function handleGooglePayClick() {
-    if (!paypalSdk?.Googlepay) {
-      setPaymentError('Google Pay n’est pas encore disponible pour cette configuration.')
+  // Preload Google Pay config & script so click triggers loadPaymentData directly
+  useEffect(() => {
+    if (!paypalConfig.isConfigured) {
+      setGooglePayStatus('unavailable')
+      setGooglePayNote('Ajoutez VITE_PAYPAL_CLIENT_ID pour activer Google Pay.')
       return
     }
-    setIsProcessing(true)
+    if (!paypalSdk) return
+    if (!paypalSdk.Googlepay) {
+      setGooglePayStatus('unavailable')
+      setGooglePayNote("Google Pay n'est pas activé sur cette application PayPal.")
+      return
+    }
+
+    let active = true
+    ;(async () => {
+      try {
+        await loadGooglePayScript()
+        const googlepay = paypalSdk.Googlepay!()
+        const gpConfig = await googlepay.config()
+        if (!active) return
+        if (!gpConfig.isEligible || !window.google?.payments?.api) {
+          setGooglePayStatus('unavailable')
+          setGooglePayNote("Google Pay n'est pas disponible sur ce navigateur ou ce compte.")
+          return
+        }
+        const paymentsClient = new window.google.payments.api.PaymentsClient({
+          environment: paypalConfig.sandbox ? 'TEST' : 'PRODUCTION',
+        })
+        const ready = await paymentsClient.isReadyToPay({
+          apiVersion: gpConfig.apiVersion,
+          apiVersionMinor: gpConfig.apiVersionMinor,
+          allowedPaymentMethods: gpConfig.allowedPaymentMethods,
+        })
+        if (!active) return
+        if (!ready.result) {
+          setGooglePayStatus('unavailable')
+          setGooglePayNote("Aucun moyen de paiement Google Pay n'est configuré sur cet appareil.")
+          return
+        }
+        googlePayConfigRef.current = gpConfig
+        googlePayClientRef.current = paymentsClient
+        setGooglePayNote(null)
+        setGooglePayStatus('ready')
+      } catch {
+        if (active) {
+          setGooglePayStatus('unavailable')
+          setGooglePayNote("Impossible d'initialiser Google Pay sur ce navigateur.")
+        }
+      }
+    })()
+
+    return () => {
+      active = false
+    }
+  }, [paypalSdk, paypalConfig.isConfigured, paypalConfig.sandbox])
+
+  // Preload Apple Pay eligibility & config so click calls ApplePaySession.begin() synchronously
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.ApplePaySession?.canMakePayments?.()) {
+      setApplePayStatus('unavailable')
+      setApplePayNote(
+        'Apple Pay est disponible uniquement sur Safari avec un appareil Apple compatible en HTTPS.',
+      )
+      return
+    }
+    if (!paypalConfig.isConfigured) {
+      setApplePayStatus('unavailable')
+      setApplePayNote('Ajoutez VITE_PAYPAL_CLIENT_ID pour activer Apple Pay.')
+      return
+    }
+    if (!paypalSdk) return
+    if (!paypalSdk.Applepay) {
+      setApplePayStatus('unavailable')
+      setApplePayNote("Apple Pay n'est pas activé sur cette application PayPal.")
+      return
+    }
+
+    let active = true
+    paypalSdk
+      .Applepay()
+      .config()
+      .then((apConfig) => {
+        if (!active) return
+        if (!apConfig.isEligible) {
+          setApplePayStatus('unavailable')
+          setApplePayNote("Apple Pay n'est pas éligible pour ce compte marchand PayPal.")
+          return
+        }
+        applePayConfigRef.current = apConfig
+        setApplePayNote(null)
+        setApplePayStatus('ready')
+      })
+      .catch(() => {
+        if (active) {
+          setApplePayStatus('unavailable')
+          setApplePayNote("Impossible d'initialiser Apple Pay pour ce domaine.")
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [paypalSdk, paypalConfig.isConfigured])
+
+  function handleCardButtonClick() {
     setPaymentError(null)
+    if (paypalConfig.isConfigured && cardFieldsReady && cardFieldsRef.current) {
+      const billingErrors = validateBillingOnly()
+      if (Object.keys(billingErrors).length > 0) {
+        setErrors(billingErrors)
+        return
+      }
+      setIsProcessing(true)
+      cardFieldsRef.current.submit().catch((err: unknown) => {
+        setPaymentError(err instanceof Error ? err.message : 'Erreur lors du paiement par carte.')
+        setIsProcessing(false)
+      })
+      return
+    }
+
+    const validationErrors = validateForm()
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors)
+      return
+    }
+    setIsSuccessOpen(true)
+  }
+
+  async function handleGooglePayClick() {
+    setPaymentError(null)
+    const billingErrors = validateBillingOnly()
+    if (Object.keys(billingErrors).length > 0) {
+      setErrors(billingErrors)
+      return
+    }
+
+    const gpConfig = googlePayConfigRef.current
+    const paymentsClient = googlePayClientRef.current
+    if (!paypalSdk?.Googlepay || !gpConfig || !paymentsClient) {
+      setPaymentError(
+        googlePayNote ?? "Google Pay n'est pas encore disponible pour cette configuration.",
+      )
+      return
+    }
+
+    setIsProcessing(true)
     try {
-      await loadGooglePayScript()
       const googlepay = paypalSdk.Googlepay()
-      const gpConfig = await googlepay.config()
-      if (!gpConfig.isEligible) {
-        throw new Error('Google Pay n’est pas éligible sur ce navigateur.')
-      }
-      const paymentsClient = new window.google!.payments!.api!.PaymentsClient({
-        environment: paypalConfig.sandbox ? 'TEST' : 'PRODUCTION',
-      })
-      const ready = await paymentsClient.isReadyToPay({
-        apiVersion: gpConfig.apiVersion,
-        apiVersionMinor: gpConfig.apiVersionMinor,
-        allowedPaymentMethods: gpConfig.allowedPaymentMethods,
-      })
-      if (!ready.result) {
-        throw new Error('Google Pay n’est pas configuré sur cet appareil.')
-      }
       const paymentData = await paymentsClient.loadPaymentData({
         apiVersion: gpConfig.apiVersion,
         apiVersionMinor: gpConfig.apiVersionMinor,
@@ -518,22 +692,50 @@ export function Checkout() {
     }
   }
 
-  async function handleApplePayClick() {
-    if (!window.ApplePaySession || !window.ApplePaySession.canMakePayments()) {
-      setPaymentError('Apple Pay est disponible uniquement sur Safari avec un appareil Apple compatible.')
-      return
-    }
-    if (!paypalSdk?.Applepay) {
-      setPaymentError('Apple Pay n’est pas encore disponible pour cette configuration.')
-      return
-    }
+  // Mount native Google Pay button when Google Pay panel is open & ready
+  useEffect(() => {
+    if (paymentMethod !== 'google_pay' || googlePayStatus !== 'ready') return
+    const container = googlePayBtnContainerRef.current
+    const paymentsClient = googlePayClientRef.current
+    const gpConfig = googlePayConfigRef.current
+    if (!container || !paymentsClient || !gpConfig) return
+    container.innerHTML = ''
+    const button = paymentsClient.createButton({
+      buttonColor: 'black',
+      buttonType: 'pay',
+      buttonSizeMode: 'fill',
+      buttonLocale: 'fr',
+      allowedPaymentMethods: gpConfig.allowedPaymentMethods,
+      onClick: () => {
+        void handleGooglePayClick()
+      },
+    })
+    container.appendChild(button)
+  }, [paymentMethod, googlePayStatus, summary.planId, summary.numericAmount])
+
+  function handleApplePayClick() {
     setPaymentError(null)
+    const billingErrors = validateBillingOnly()
+    if (Object.keys(billingErrors).length > 0) {
+      setErrors(billingErrors)
+      return
+    }
+
+    if (!window.ApplePaySession || !window.ApplePaySession.canMakePayments()) {
+      setPaymentError(
+        'Apple Pay est disponible uniquement sur Safari avec un appareil Apple compatible en HTTPS.',
+      )
+      return
+    }
+    const apConfig = applePayConfigRef.current
+    if (!paypalSdk?.Applepay || !apConfig) {
+      setPaymentError(applePayNote ?? "Apple Pay n'est pas encore disponible pour cette configuration.")
+      return
+    }
+
     try {
       const applepay = paypalSdk.Applepay()
-      const apConfig = await applepay.config()
-      if (!apConfig.isEligible) {
-        throw new Error('Apple Pay n’est pas éligible pour ce compte.')
-      }
+      // Must call new ApplePaySession(...) + session.begin() synchronously inside user gesture
       const session = new window.ApplePaySession(4, {
         countryCode: apConfig.countryCode || paypalConfig.region,
         currencyCode: summary.currencyCode,
@@ -650,63 +852,22 @@ export function Checkout() {
     return nextErrors
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setPaymentError(null)
-
-    if (paymentMethod === 'card' && paypalConfig.isConfigured && cardFieldsReady && cardFieldsRef.current) {
-      const billingErrors = validateBillingOnly()
-      if (Object.keys(billingErrors).length > 0) {
-        setErrors(billingErrors)
-        return
-      }
-      setIsProcessing(true)
-      try {
-        await cardFieldsRef.current.submit()
-      } catch (err: unknown) {
-        setPaymentError(err instanceof Error ? err.message : 'Erreur lors du paiement par carte.')
-        setIsProcessing(false)
-      }
-      return
-    }
-
-    if (paymentMethod === 'google_pay') {
-      const billingErrors = validateBillingOnly()
-      if (Object.keys(billingErrors).length > 0) {
-        setErrors(billingErrors)
-        return
-      }
-      await handleGooglePayClick()
-      return
-    }
-
-    if (paymentMethod === 'apple_pay') {
-      const billingErrors = validateBillingOnly()
-      if (Object.keys(billingErrors).length > 0) {
-        setErrors(billingErrors)
-        return
-      }
-      await handleApplePayClick()
-      return
-    }
-
-    if (paymentMethod === 'paypal') {
+    if (paymentMethod === 'card') {
+      handleCardButtonClick()
+    } else if (paymentMethod === 'google_pay') {
+      void handleGooglePayClick()
+    } else if (paymentMethod === 'apple_pay') {
+      handleApplePayClick()
+    } else {
       const billingErrors = validateBillingOnly()
       if (Object.keys(billingErrors).length > 0) {
         setErrors(billingErrors)
         return
       }
       setPaymentError('Utilisez le bouton PayPal officiel ci-dessus pour finaliser votre commande.')
-      return
     }
-
-    // Offline UI fallback when VITE_PAYPAL_CLIENT_ID is not yet configured
-    const validationErrors = validateForm()
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors)
-      return
-    }
-    setIsSuccessOpen(true)
   }
 
   return (
@@ -1041,6 +1202,19 @@ export function Checkout() {
                           className="min-h-12 w-full rounded-xl border border-mist-200 bg-white px-3 py-2"
                         />
                       </div>
+                      <button
+                        className="mt-1 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-6 text-base font-semibold text-white shadow-md transition-all hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-60"
+                        disabled={isProcessing || !cardFieldsReady}
+                        onClick={handleCardButtonClick}
+                        type="button"
+                      >
+                        <span>
+                          {isProcessing
+                            ? 'Traitement en cours...'
+                            : `Payer ${summary.headlinePrice}`}
+                        </span>
+                      </button>
+                      <PaymentPanelFooter />
                     </div>
                   ) : paymentMethod === 'card' && (
                     <div className="flex flex-col gap-4 border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
@@ -1163,6 +1337,19 @@ export function Checkout() {
                           </span>
                         )}
                       </div>
+                      <button
+                        className="mt-1 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-6 text-base font-semibold text-white shadow-md transition-all hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-60"
+                        disabled={isProcessing}
+                        onClick={handleCardButtonClick}
+                        type="button"
+                      >
+                        <span>
+                          {isProcessing
+                            ? 'Traitement en cours...'
+                            : `Payer ${summary.headlinePrice}`}
+                        </span>
+                      </button>
+                      <PaymentPanelFooter />
                     </div>
                   )}
                 </div>
@@ -1200,6 +1387,7 @@ export function Checkout() {
                         id="paypal-button-container"
                         placeholder="Le bouton PayPal officiel s'affichera ici lors de la connexion au SDK PayPal."
                       />
+                      <PaymentPanelFooter />
                     </div>
                   )}
                 </div>
@@ -1228,11 +1416,23 @@ export function Checkout() {
                   </button>
 
                   {paymentMethod === 'google_pay' && (
-                    <div className="border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
-                      <p className="m-0 text-sm text-ink-600">
-                        Le paiement rapide Google Pay sera lancé à la validation de votre commande
-                        sur les navigateurs et appareils compatibles.
-                      </p>
+                    <div className="flex flex-col gap-4 border-t border-mist-200 bg-white p-5 md:p-6">
+                      {googlePayStatus === 'ready' ? (
+                        <div className="w-full max-w-xs" ref={googlePayBtnContainerRef} />
+                      ) : (
+                        <button
+                          className="flex h-12 w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-lg bg-black px-6 text-base font-medium text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                          disabled={isProcessing || googlePayStatus === 'loading'}
+                          onClick={() => void handleGooglePayClick()}
+                          type="button"
+                        >
+                          <GooglePayBadge />
+                        </button>
+                      )}
+                      {googlePayNote && (
+                        <p className="m-0 text-xs text-ink-600">{googlePayNote}</p>
+                      )}
+                      <PaymentPanelFooter />
                     </div>
                   )}
                 </div>
@@ -1261,11 +1461,28 @@ export function Checkout() {
                   </button>
 
                   {paymentMethod === 'apple_pay' && (
-                    <div className="border-t border-mist-200 bg-brand-50/70 p-5 md:p-6">
-                      <p className="m-0 text-sm text-ink-600">
-                        Le paiement rapide Apple Pay sera lancé via Touch ID ou Face ID à la
-                        validation sur Safari et les appareils Apple compatibles.
-                      </p>
+                    <div className="flex flex-col gap-4 border-t border-mist-200 bg-white p-5 md:p-6">
+                      <button
+                        aria-label="Payer avec Apple Pay"
+                        className="flex h-12 w-full max-w-xs cursor-pointer items-center justify-center gap-1 rounded-lg bg-black px-6 text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                        disabled={isProcessing || applePayStatus === 'loading'}
+                        onClick={handleApplePayClick}
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          className="-mt-0.5 h-5 w-auto"
+                          fill="currentColor"
+                          viewBox="0 0 20 24"
+                        >
+                          <path d="M16.12 12.66c-.02-2.28 1.86-3.38 1.94-3.43-1.06-1.55-2.71-1.76-3.3-1.78-1.4-.14-2.74.83-3.45.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.42-.93-2.44-3.74zM13.86 5.95c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.06-.52 2.69-1.26z" />
+                        </svg>
+                        <span className="text-xl font-medium tracking-tight">Pay</span>
+                      </button>
+                      {applePayNote && (
+                        <p className="m-0 text-xs text-ink-600">{applePayNote}</p>
+                      )}
+                      <PaymentPanelFooter />
                     </div>
                   )}
                 </div>
@@ -1352,32 +1569,9 @@ export function Checkout() {
                 )}
               </div>
 
-              <div className="pt-2">
-                <button
-                  className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold-600 text-base font-semibold text-ink-900 shadow-[0_20px_32px_-8px_rgba(202,138,4,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-500 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
-                  disabled={isProcessing}
-                  type="submit"
-                >
-                  <svg
-                    aria-hidden="true"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>{isProcessing ? 'Traitement en cours...' : 'Valider et payer ma commande'}</span>
-                </button>
-                <p className="mt-2 text-center text-xs font-semibold text-ink-600">
-                  Déploiement immédiat de l&apos;équipe technique sous 24h ouvrées
-                </p>
-              </div>
+              <p className="m-0 text-center text-xs font-semibold text-ink-600">
+                Déploiement immédiat de l&apos;équipe technique sous 24h ouvrées
+              </p>
             </section>
           </form>
 
