@@ -39,7 +39,7 @@ jobs:
         run: supabase db push --remote --yes --password "$SUPABASE_DB_PASSWORD"
 
       - name: Deploy Edge Functions (JWT verified)
-        run: supabase functions deploy paypal-create-order paypal-capture-order paypal-client-token
+        run: supabase functions deploy paypal-create-order paypal-capture-order paypal-client-token --yes
 
       - name: Deploy PayPal webhook Edge Function (signature verified, no Supabase JWT)
-        run: supabase functions deploy paypal-webhook --no-verify-jwt
+        run: supabase functions deploy paypal-webhook --no-verify-jwt --yes
